@@ -1,0 +1,114 @@
+{
+  "products": [
+    {
+      "id": "turn-your-photos-into-art",
+      "featured": true,
+      "badge": "Amazon Kindle eBook",
+      "title": "Turn Your Photos into Art",
+      "subtitle": "A practical AI prompt handbook featuring 38 ready-to-use prompts for turning your own photos into illustrations, posters, miniature worlds, and videos — by Wenyuan Zhao.",
+      "price": "$0.99",
+      "status": "live",
+      "url": "https://www.amazon.com/dp/B0HX9GY6TF",
+      "ctaLabel": "Get it on Amazon",
+      "cover": "assets/img/01-kdp-book-cover.jpg",
+      "coverWidth": 1600,
+      "coverHeight": 2560,
+      "coverAlt": "Cover of Turn Your Photos into Art: A Practical AI Prompt Handbook by Wenyuan Zhao",
+      "highlights": [
+        "38 ready-to-use prompts tested directly on real travel and everyday photographs",
+        "Covers ink-frame outpaints, pointillism, colored-pencil storybooks, gouache travel posters, minimalist washes, and motion ideas",
+        "Structured to preserve your original subject, lighting, and perspective — no design background required",
+        "Read instantly on any Kindle device or the free Kindle app"
+      ]
+    },
+    {
+      "id": "ae-motion-templates-breakdowns",
+      "featured": false,
+      "badge": "After Effects",
+      "title": "After Effects Motion Templates & Visual Breakdowns",
+      "subtitle": "Clean, expression-driven AE project files, cutaway rigs, camera choreography presets, and annotated timelines built for real client work.",
+      "price": "TBA",
+      "status": "coming-soon",
+      "url": "",
+      "ctaLabel": "Get it on Gumroad",
+      "comingSoonLabel": "Coming Soon",
+      "notifyLabel": "Notify Me",
+      "notifyUrl": "mailto:zhaowenyuankyle@gmail.com?subject=Notify%20me%20when%20the%20AE%20templates%20launch&body=Hi%20Yuan%2C%0A%0APlease%20let%20me%20know%20when%20the%20After%20Effects%20Motion%20Templates%20%26%20Visual%20Breakdowns%20pack%20launches.",
+      "highlights": [
+        "Annotated .aep project files with zero paid third-party plugin dependencies",
+        "Modular Essential Graphics rigs for callouts, timecodes, and 3D cutaways",
+        "Speed-graph recipes and reusable camera transition presets"
+      ]
+    },
+    {
+      "id": "curated-ai-art-prompt-pack",
+      "featured": false,
+      "badge": "Prompt System",
+      "title": "Curated AI Art Prompt Pack",
+      "subtitle": "Production-tested prompt blueprints engineered for consistent art direction across travel photos, portraits, posters, and editorial stills.",
+      "price": "TBA",
+      "status": "coming-soon",
+      "url": "",
+      "ctaLabel": "Get the Prompt Pack",
+      "comingSoonLabel": "Coming Soon",
+      "previewLabel": "Preview prompts",
+      "notifyLabel": "Notify Me",
+      "notifyUrl": "mailto:zhaowenyuankyle@gmail.com?subject=Notify%20me%20when%20the%20Curated%20AI%20Art%20Prompt%20Pack%20launches&body=Hi%20Yuan%2C%0A%0APlease%20let%20me%20know%20when%20the%20Curated%20AI%20Art%20Prompt%20Pack%20is%20available.",
+      "highlights": [
+        "Modular subject, medium, lighting, and paper-finish tokens you can mix cleanly",
+        "Consistent palette locks for cohesive multi-image travel and portrait series",
+        "Includes 6 free sample prompts paired with clean artworks you can inspect and copy now"
+      ],
+      "samplePrompts": [
+        {
+          "id": "prompt-ink-frame-meadow",
+          "title": "Quatrefoil Ink-Frame Outpaint",
+          "tag": "Ink-Frame Art",
+          "image": "assets/img/compare/after-01-meadow-ink-frame.png",
+          "imageAlt": "Alpine meadow inside a quatrefoil frame extending into sepia-ink drawing",
+          "prompt": "Frame the central landscape of the source photograph inside a bold dark-ink quatrefoil window rendered in rich warm watercolor and gouache, while seamlessly extending every outer ridge, animal, and figure beyond the border as delicate sepia dip-pen contour linework on textured cream archival paper."
+        },
+        {
+          "id": "prompt-pointillism-diptych",
+          "title": "Highland Pointillism Stipple",
+          "tag": "Pointillism",
+          "image": "assets/img/gallery/gallery-01-pointillism-meadow.jpg",
+          "imageAlt": "Highland pasture photograph paired with a stippled pointillism painting",
+          "prompt": "Transform the source travel photograph into a finely stippled Neo-Impressionist pointillism painting on warm cream cotton paper, preserving every figure, animal, and hillside silhouette in exact alignment. Build meadows and foliage out of crisp olive, ochre, cobalt, and sienna pigment dots feathering gently into unpainted margins."
+        },
+        {
+          "id": "prompt-colored-pencil-meadow",
+          "title": "Colored-Pencil Storybook Spread",
+          "tag": "Colored Pencil",
+          "image": "assets/img/gallery/gallery-02-colored-pencil-meadow.png",
+          "imageAlt": "Full-bleed colored-pencil storybook landscape of a sunlit highland meadow",
+          "prompt": "Reimagine the travel photograph as a luminous hand-drawn colored-pencil storybook illustration on cold-press board. Preserve the traveler and grazing animals while layering directional sky hatching, swirling apricot clouds, distant snow-dusted peaks, golden wildflowers, and tactile wax-pencil tooth."
+        },
+        {
+          "id": "prompt-lake-glide-poster",
+          "title": "Mid-Century Gouache Travel Poster",
+          "tag": "Gouache Poster",
+          "image": "assets/img/gallery/gallery-04-lake-glide-poster.jpg",
+          "imageAlt": "Seagull mountain lake photograph paired with Lake Glide gouache travel poster",
+          "prompt": "Translate the source travel photo into a crisp mid-century gouache travel poster with matte paper grain, simplified cobalt-blue water strokes, warm sunlit cliff planes, clean ink-edged hero silhouette, and minimalist hand-painted English poster title typography nestled into the upper sky."
+        },
+        {
+          "id": "prompt-minimalist-pastel-viaduct",
+          "title": "Minimalist Pastel Editorial Study",
+          "tag": "Minimalist Pastel",
+          "image": "assets/img/gallery/gallery-05-minimalist-highway.png",
+          "imageAlt": "Mountain viaduct photograph paired with a minimalist sage and terracotta pastel study",
+          "prompt": "Distill the architectural landscape from the source photograph into a serene minimalist pastel editorial illustration on warm uncoated paper. Simplify mountains and structures into soft mist-blue, sage green, cream, and muted terracotta tonal planes with crisp geometric curves and zero surface clutter."
+        },
+        {
+          "id": "prompt-painterly-autumn-river",
+          "title": "Gouache Autumn River & Chalk Notes",
+          "tag": "Gouache & Chalk",
+          "image": "assets/img/gallery/gallery-07-painterly-autumn-river.png",
+          "imageAlt": "Painterly golden autumn forest river with playful white-chalk cloud and leaf doodles",
+          "prompt": "Transform the autumn river photograph into a radiant plein-air gouache landscape with rich golden larch foliage, shimmering cerulean water reflections, soft painted sky washes, and subtle whimsical white-chalk line doodles of clouds, a tiny smiling sun, and drifting leaves accenting the open sky."
+        }
+      ]
+    }
+  ]
+}

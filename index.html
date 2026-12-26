@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Yuan Visuals — AI Visual Art &amp; After Effects Motion Studio</title>
+    <meta
+      name="description"
+      content="Independent AI visual studio and After Effects motion design portfolio by Yuan Visuals (@Yuan_Visuals). Photo-to-art transformations, 3D cutaways, digital products, and bespoke commissions."
+    />
+    <meta name="theme-color" content="#06070B" />
+    <meta name="author" content="Wenyuan Zhao" />
+
+    <!-- Update https://yuanvisuals.com to your deployed domain before publishing -->
+    <link rel="canonical" href="https://zjml0522-spec.github.io/yuan-visuals/" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Open Graph metadata (update og:url and og:image to your deployed domain) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yuan Visuals" />
+    <meta property="og:title" content="Yuan Visuals — AI Visual Art &amp; After Effects Motion Studio" />
+    <meta
+      property="og:description"
+      content="Everyday photographs turned into living gallery artwork, and cinematic After Effects motion decoded frame by frame."
+    />
+    <meta property="og:url" content="https://zjml0522-spec.github.io/yuan-visuals/" />
+    <meta property="og:image" content="https://zjml0522-spec.github.io/yuan-visuals/assets/img/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Yuan Visuals — Independent AI Visual Studio and After Effects Motion Breakdowns" />
+
+    <!-- Twitter / X Card metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Yuan_Visuals" />
+    <meta name="twitter:creator" content="@Yuan_Visuals" />
+    <meta name="twitter:title" content="Yuan Visuals — AI Visual Art &amp; After Effects Motion Studio" />
+    <meta
+      name="twitter:description"
+      content="Photo-to-art AI workflows, After Effects motion breakdowns, 3D cutaways, and creator resources."
+    />
+    <meta name="twitter:image" content="https://zjml0522-spec.github.io/yuan-visuals/assets/img/og-image.png" />
+
+    <!-- Expressive creative-studio typography: Bricolage Grotesque, Syne, Inter, Geist Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+    />
+
+    <!-- Modular relative stylesheets (GitHub Pages & Cloudflare Pages safe) -->
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/sections.css" />
+
+    <!-- Vendored ESM import map for Three.js, GSAP ScrollTrigger, and Lenis -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/vendor/three/three.module.js",
+          "gsap": "./assets/vendor/gsap/index.js",
+          "gsap/ScrollTrigger": "./assets/vendor/gsap/ScrollTrigger.js",
+          "lenis": "./assets/vendor/lenis.mjs"
+        }
+      }
+    </script>
+
+    <!-- Structured Data (Person + Featured Amazon Kindle eBook) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://zjml0522-spec.github.io/yuan-visuals/#yuan",
+            "name": "Wenyuan Zhao",
+            "alternateName": "Yuan Visuals",
+            "url": "https://zjml0522-spec.github.io/yuan-visuals/",
+            "jobTitle": "AI Visual Creator & After Effects Motion Designer",
+            "email": "mailto:zhaowenyuankyle@gmail.com",
+            "sameAs": ["https://x.com/Yuan_Visuals"]
+          },
+          {
+            "@type": "Book",
+            "@id": "https://zjml0522-spec.github.io/yuan-visuals/#ebook",
+            "name": "Turn Your Photos into Art",
+            "description": "A practical AI prompt handbook featuring 38 ready-to-use prompts for turning your own photos into illustrations, posters, miniature worlds, and videos.",
+            "bookFormat": "https://schema.org/EBook",
+            "inLanguage": "en",
+            "author": {
+              "@id": "https://zjml0522-spec.github.io/yuan-visuals/#yuan"
+            },
+            "url": "https://www.amazon.com/dp/B0HX9GY6TF",
+            "offers": {
+              "@type": "Offer",
+              "price": "0.99",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "url": "https://www.amazon.com/dp/B0HX9GY6TF"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Opening Preloader Curtain (00 -> 100) -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader__top">
+        <span>Yuan Visuals</span>
+        <span>Independent Creative Studio</span>
+      </div>
+      <div class="preloader__center">
+        <div class="preloader__count" id="preloader-count">00</div>
+        <div class="preloader__bar">
+          <div class="preloader__fill" id="preloader-fill"></div>
+        </div>
+      </div>
+      <div class="preloader__bottom">
+        <span>AI Visual Art &amp; After Effects Motion</span>
+        <span class="mono-data">Real-Time WebGL · 60FPS</span>
+      </div>
+    </div>
+
+    <!-- Custom Magnetic Studio Cursor (Desktop Fine Pointer Only) -->
+    <div class="studio-cursor" id="studio-cursor" aria-hidden="true">
+      <div class="studio-cursor__bubble">
+        <span class="studio-cursor__label" id="studio-cursor-label"></span>
+      </div>
+    </div>
+
+    <!-- Dynamic Theme-Aware Sticky Header -->
+    <header class="site-header" id="site-header">
+      <div class="container site-header__inner">
+        <a class="brand-wordmark" href="#top" aria-label="Yuan Visuals home">
+          <span class="brand-wordmark__glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 5l7 8 7-8" />
+              <path d="M12 13v7" />
+            </svg>
+          </span>
+          <span>Yuan Visuals</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <div class="segmented-control site-nav__track" id="site-nav-track">
+            <a class="nav-link" href="#transform">Transform</a>
+            <a class="nav-link" href="#products">Products</a>
+            <a class="nav-link" href="#breakdowns">Works</a>
+            <a class="nav-link" href="#commissions">Commissions</a>
+          </div>
+          <a
+            class="site-nav__x"
+            href="https://x.com/Yuan_Visuals"
+            data-social-x
+            data-magnetic="true"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <span>@Yuan_Visuals</span>
+          </a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-toggle__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Full-Screen Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <ul class="mobile-menu__links">
+          <li class="mobile-menu__item">
+            <a class="mobile-menu__link" href="#transform">
+              <span>Transform</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+          <li class="mobile-menu__item">
+            <a class="mobile-menu__link" href="#products">
+              <span>Products</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+          <li class="mobile-menu__item">
+            <a class="mobile-menu__link" href="#breakdowns">
+              <span>Selected Works</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+          <li class="mobile-menu__item">
+            <a class="mobile-menu__link" href="#commissions">
+              <span>Commissions</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="mobile-menu__footer">
+        <a
+          class="btn btn--primary"
+          href="https://x.com/Yuan_Visuals"
+          data-social-x
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Follow @Yuan_Visuals on X</span>
+        </a>
+        <a class="btn btn--secondary" href="mailto:zhaowenyuankyle@gmail.com">
+          <span>Email studio</span>
+        </a>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- Live Three.js WebGL 3D Hero Stage -->
+      <section class="section section--dark section--hero" id="hero-section" aria-labelledby="hero-heading">
+        <div class="hero-webgl-wrap" aria-hidden="true">
+          <canvas id="hero-webgl-canvas"></canvas>
+          <div class="hero-webgl-vignette"></div>
+        </div>
+
+        <div class="container hero-inner">
+          <div class="hero__copy">
+            <span class="badge badge--electric hero__pill">
+              <span class="badge__pulse" aria-hidden="true"></span>
+              <span>AI Visual Art &amp; Motion Studio</span>
+            </span>
+
+            <h1 class="hero__title display-heading" id="hero-heading">
+              <span class="kinetic-line">
+                <span class="kinetic-word hero-reveal-item">Photos</span>
+                <span class="kinetic-word hero-reveal-item">into</span>
+              </span>
+              <span class="kinetic-line">
+                <span class="kinetic-word kinetic-word--electric hero-reveal-item">living</span>
+                <span class="kinetic-word hero-reveal-item">art.</span>
+              </span>
+              <span class="kinetic-line">
+                <span class="kinetic-word hero-reveal-item">Motion,</span>
+                <span class="kinetic-word kinetic-word--flame hero-reveal-item">decoded.</span>
+              </span>
+            </h1>
+
+            <p class="hero__lead">
+              I'm Yuan, an independent AI visual creator and After Effects motion designer. I turn everyday photographs
+              into gallery-grade artwork and unpack cinematic motion systems frame by frame.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#products" data-magnetic="true">
+                <span>Explore products</span>
+                <svg class="btn__icon-down" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M10 4.5v11m0 0l4.5-4.5M10 15.5L5.5 11" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a
+                class="btn btn--secondary"
+                href="https://x.com/Yuan_Visuals"
+                data-social-x
+                data-magnetic="true"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+                <span>Follow @Yuan_Visuals</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero__reel">
+            <figure class="hero-reel-card">
+              <div class="hero-reel-card__head">
+                <span class="hero-reel-card__live">
+                  <span class="badge__pulse" aria-hidden="true"></span>
+                  <span>Studio Plate</span>
+                </span>
+                <span>16:9 Live Preview</span>
+              </div>
+
+              <div class="hero-reel-card__viewport">
+                <img
+                  id="hero-artwork-img"
+                  class="hero-reel-card__img"
+                  src="assets/img/gallery/gallery-07-painterly-autumn-river.png"
+                  alt="Golden autumn forest river transformed into a luminous plein-air gouache painting with delicate chalk sky notes"
+                  width="1080"
+                  height="608"
+                />
+              </div>
+
+              <figcaption class="hero-reel-card__dock">
+                <span class="hero-reel-card__title" id="hero-reel-title">Sunlit Larch River — Gouache &amp; Chalk</span>
+                <div
+                  class="segmented-control hero-reel-card__switcher"
+                  id="hero-stage-switcher"
+                  role="tablist"
+                  aria-label="Featured studio plates"
+                ></div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scroll-Velocity Kinetic Marquee Band -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item">AI Visual Art</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">After Effects Motion</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">Photo To Art</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">3D Cutaways</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">Prompt Systems</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">Yuan Visuals</span>
+            <span class="marquee-sep"></span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-item">AI Visual Art</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">After Effects Motion</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">Photo To Art</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">3D Cutaways</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">Prompt Systems</span>
+            <span class="marquee-sep"></span>
+            <span class="marquee-item">Yuan Visuals</span>
+            <span class="marquee-sep"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Before/After Studio (High-Contrast Editorial Light Block) -->
+      <section class="section section--light section--compare" id="transform" aria-labelledby="transform-heading">
+        <div class="container">
+          <div class="section-header" data-gsap-reveal>
+            <span class="section-header__kicker">01 // Interactive Transformation</span>
+            <h2 class="section-header__title display-heading" id="transform-heading">
+              Original photo, reimagined.
+            </h2>
+            <p class="section-header__lead">
+              Drag the divider across three pixel-aligned photo-to-art studies — transforming real travel photographs
+              into framed ink-outpaint illustrations while keeping every ridge, tower, and curve locked in place.
+            </p>
+          </div>
+
+          <div class="compare-toolbar" data-gsap-reveal>
+            <div class="segmented-control" id="compare-tabs" role="tablist" aria-label="Art style presets"></div>
+            <span class="compare-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M8 9l-3 3 3 3M16 9l3 3-3 3M5 12h14" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Drag, tap, or use arrow keys</span>
+            </span>
+          </div>
+
+          <div class="compare-stage-wrap" data-gsap-reveal>
+            <div class="compare-slider" id="compare-slider" data-cursor="drag">
+              <div class="compare-slider__layer compare-slider__layer--before">
+                <img
+                  id="compare-before-img"
+                  class="compare-slider__img"
+                  src="assets/img/compare/before-01-meadow.jpg"
+                  alt="Original Photo: Alpine meadow with grazing cattle and a lone traveler"
+                  width="1080"
+                  height="608"
+                />
+              </div>
+
+              <div class="compare-slider__layer compare-slider__layer--after">
+                <img
+                  id="compare-after-img"
+                  class="compare-slider__img"
+                  src="assets/img/compare/after-01-meadow-ink-frame.png"
+                  alt="Ink-Frame Art: Alpine meadow with grazing cattle and a lone traveler"
+                  width="1080"
+                  height="608"
+                />
+              </div>
+
+              <div class="compare-slider__wipe" id="compare-wipe" aria-hidden="true"></div>
+
+              <span class="compare-slider__tag compare-slider__tag--before" id="compare-before-tag">
+                Original Photo
+              </span>
+              <span class="compare-slider__tag compare-slider__tag--after" id="compare-after-tag">
+                Ink-Frame Art
+              </span>
+
+              <div class="compare-slider__divider" aria-hidden="true"></div>
+
+              <button
+                type="button"
+                class="compare-slider__handle"
+                id="compare-handle"
+                role="slider"
+                aria-label="Comparison split position between Original Photo and AI Art"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <path d="M9 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M15 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="compare-caption-bar">
+              <p class="compare-caption-bar__text" id="compare-caption">
+                A sculpted quatrefoil frame holds the emerald hillside in warm painted light while the outer herd and
+                lone observer seamlessly extend into fine sepia-ink contour drawing.
+              </p>
+              <div class="compare-caption-bar__meta">
+                <span id="compare-technique">Ink-Frame Outpaint · Quatrefoil Window · Archival Paper</span>
+                <span class="compare-caption-bar__pct mono-data" id="compare-pct" aria-hidden="true">50%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Digital Products Showcase (Obsidian Dark Block + 3D Floating Book) -->
+      <section class="section section--dark" id="products" aria-labelledby="products-heading">
+        <div class="container">
+          <div class="section-header" data-gsap-reveal>
+            <span class="section-header__kicker">02 // Digital Products</span>
+            <h2 class="section-header__title display-heading" id="products-heading">
+              Books, rigs, and prompt systems.
+            </h2>
+            <p class="section-header__lead">
+              Field-tested guides, After Effects project rigs, and structured AI art prompt systems distilled directly
+              from daily studio production.
+            </p>
+          </div>
+
+          <div class="products-grid" id="products-grid" aria-live="polite" data-gsap-reveal>
+            <noscript>
+              <article class="product-card product-card--featured">
+                <div class="product-card__content">
+                  <div class="product-card__top">
+                    <span class="badge badge--electric">Amazon Kindle eBook</span>
+                    <span class="product-card__price">$0.99</span>
+                  </div>
+                  <h3 class="product-card__title">Turn Your Photos into Art</h3>
+                  <p class="product-card__subtitle">
+                    A practical AI prompt handbook featuring 38 ready-to-use prompts for turning your own photos into
+                    illustrations, posters, miniature worlds, and videos.
+                  </p>
+                  <div class="product-card__actions">
+                    <a
+                      class="btn btn--light"
+                      href="https://www.amazon.com/dp/B0HX9GY6TF"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Get it on Amazon
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <!-- Selected Works & Visual Breakdowns (Editorial Light Wall + 3D Tilt + Skew) -->
+      <section class="section section--light-alt" id="breakdowns" aria-labelledby="breakdowns-heading">
+        <div class="container">
+          <div class="section-header" data-gsap-reveal>
+            <span class="section-header__kicker">03 // Selected Works</span>
+            <h2 class="section-header__title display-heading" id="breakdowns-heading">
+              Pure-frame plates and breakdowns.
+            </h2>
+            <p class="section-header__lead">
+              Explore clean photo transformations spanning pointillism diptychs, colored-pencil storybooks, gouache
+              travel posters, minimalist pastel studies, and architectural ink-frame extensions.
+            </p>
+          </div>
+
+          <div class="gallery-controls" data-gsap-reveal>
+            <div class="segmented-control" id="gallery-filters" role="group" aria-label="Filter artworks by category"></div>
+            <p class="gallery-count" id="gallery-count" aria-live="polite"></p>
+          </div>
+
+          <div class="gallery-skew-stage" id="gallery-skew-stage" data-gsap-reveal>
+            <div class="gallery-grid" id="gallery-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Commissions — High-Voltage Studio Bento Grid & Contact Card -->
+      <section class="section section--dark section--commissions" id="commissions" aria-labelledby="commissions-heading">
+        <div class="container">
+          <div class="section-header" data-gsap-reveal>
+            <span class="section-header__kicker">04 // Custom Commissions</span>
+            <h2 class="section-header__title display-heading" id="commissions-heading">
+              Bring a studio eye to your next piece.
+            </h2>
+            <p class="section-header__lead">
+              Available for select freelance collaborations, bespoke AI visual systems, and high-craft After Effects
+              motion sequences for independent creators, brands, and publications.
+            </p>
+          </div>
+
+          <div class="commissions-bento">
+            <div class="services-bento" data-gsap-reveal>
+              <article class="bento-tile bento-tile--wide">
+                <span class="bento-tile__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                    <circle cx="9" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5L9 18" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="bento-tile__title">AI Art Direction &amp; Photo-to-Art</h3>
+                  <p class="bento-tile__desc">
+                    Cohesive painterly series, editorial key visuals, and custom photo transformations calibrated to a
+                    consistent gallery finish.
+                  </p>
+                </div>
+              </article>
+
+              <article class="bento-tile bento-tile--compact">
+                <span class="bento-tile__icon bento-tile__icon--flame" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M3 17c4 0 5-10 9-10s5 10 9 10" stroke-linecap="round" />
+                    <circle cx="12" cy="7" r="2" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="bento-tile__title">After Effects Motion</h3>
+                  <p class="bento-tile__desc">
+                    Precision camera choreography, kinetic title sequences, and reusable Essential Graphics templates.
+                  </p>
+                </div>
+              </article>
+
+              <article class="bento-tile bento-tile--compact">
+                <span class="bento-tile__icon bento-tile__icon--flame" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M12 3l9 5-9 5-9-5 9-5z" stroke-linejoin="round" />
+                    <path d="M3 13l9 5 9-5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M3 17l9 5 9-5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="bento-tile__title">3D Cutaways &amp; Breakdowns</h3>
+                  <p class="bento-tile__desc">
+                    Exploded hardware assemblies, layered terrain slices, and visual storytelling built for instant clarity.
+                  </p>
+                </div>
+              </article>
+
+              <article class="bento-tile bento-tile--wide">
+                <span class="bento-tile__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <path d="M8 9l3 3-3 3m5 0h3" stroke-linecap="round" stroke-linejoin="round" />
+                    <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="bento-tile__title">Custom Prompt Packs &amp; Style Systems</h3>
+                  <p class="bento-tile__desc">
+                    Repeatable, documented prompt architectures so your creative team can ship on-brand visuals reliably
+                    without starting from scratch.
+                  </p>
+                </div>
+              </article>
+
+              <div class="workflow-bento" aria-label="Commission workflow">
+                <div class="workflow-step">
+                  <div class="workflow-step__head">
+                    <span class="workflow-step__num">1</span>
+                    <h4 class="workflow-step__title">Brief</h4>
+                  </div>
+                  <p class="workflow-step__text">Share goals, references, aspect ratios, and target schedule.</p>
+                </div>
+                <div class="workflow-step">
+                  <div class="workflow-step__head">
+                    <span class="workflow-step__num">2</span>
+                    <h4 class="workflow-step__title">Concept</h4>
+                  </div>
+                  <p class="workflow-step__text">Style frames, motion timing tests, and clear milestone sign-offs.</p>
+                </div>
+                <div class="workflow-step">
+                  <div class="workflow-step__head">
+                    <span class="workflow-step__num">3</span>
+                    <h4 class="workflow-step__title">Delivery</h4>
+                  </div>
+                  <p class="workflow-step__text">Master renders, clean AE project files, or print-ready artwork.</p>
+                </div>
+              </div>
+            </div>
+
+            <aside class="contact-card" data-gsap-reveal aria-label="Direct studio contact">
+              <div class="contact-card__top">
+                <span class="badge badge--live">
+                  <span class="badge__pulse" aria-hidden="true"></span>
+                  <span>Booking select projects</span>
+                </span>
+
+                <h3 class="contact-card__title">Start a conversation directly.</h3>
+                <p class="contact-card__copy">
+                  Send a short note with your timeline and visual references. You will hear back directly from Yuan
+                  within one to two business days.
+                </p>
+              </div>
+
+              <div class="contact-card__bottom">
+                <div class="contact-card__email-row" id="contact-email-display">zhaowenyuankyle@gmail.com</div>
+
+                <div class="contact-card__actions">
+                  <a
+                    class="btn btn--flame"
+                    id="commission-mailto"
+                    data-magnetic="true"
+                    href="mailto:zhaowenyuankyle@gmail.com?subject=Commission%20inquiry%20%E2%80%94%20Yuan%20Visuals"
+                  >
+                    <span>Start a project</span>
+                    <svg class="btn__icon-ext" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M6 14L14 6M8 6h6v6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                  <button type="button" class="btn btn--secondary" id="copy-email-btn" data-magnetic="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <rect x="9" y="9" width="11" height="11" rx="2" />
+                      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke-linecap="round" />
+                    </svg>
+                    <span data-copy-label>Copy email</span>
+                  </button>
+                </div>
+
+                <div class="contact-card__socials">
+                  <span class="contact-card__socials-label">Elsewhere</span>
+                  <div class="social-links" id="contact-socials"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="site-footer__left">
+          <a class="brand-wordmark" href="#top">
+            <span class="brand-wordmark__glyph" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 5l7 8 7-8" />
+                <path d="M12 13v7" />
+              </svg>
+            </span>
+            <span>Yuan Visuals</span>
+          </a>
+          <span class="site-footer__copy">© <span id="footer-year">2026</span> Yuan Visuals. All rights reserved.</span>
+        </div>
+
+        <div class="site-footer__links">
+          <a class="nav-link" href="#transform">Transform</a>
+          <a class="nav-link" href="#products">Products</a>
+          <a class="nav-link" href="#breakdowns">Works</a>
+          <a
+            class="nav-link"
+            href="https://x.com/Yuan_Visuals"
+            data-social-x
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            X (@Yuan_Visuals)
+          </a>
+          <a class="nav-link" href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Prompt Preview Modal -->
+    <dialog class="studio-dialog" id="prompt-modal" aria-labelledby="prompt-modal-title">
+      <div class="studio-dialog__shell">
+        <header class="studio-dialog__header">
+          <div>
+            <span class="studio-dialog__kicker">Sample Blueprints</span>
+            <h2 class="studio-dialog__title" id="prompt-modal-title">Curated AI Art Prompt Pack</h2>
+            <p class="studio-dialog__subtitle" id="prompt-modal-subtitle">
+              Copy any prompt below to test the workflow directly on your own photos.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="studio-dialog__close"
+            data-modal-close
+            aria-label="Close prompt preview modal"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </header>
+        <div class="studio-dialog__body">
+          <div class="prompt-list" id="prompt-modal-list"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Works & Breakdowns Lightbox Modal -->
+    <dialog class="studio-dialog studio-dialog--lightbox" id="lightbox-modal" aria-labelledby="lightbox-title">
+      <div class="studio-dialog__shell">
+        <header class="studio-dialog__header">
+          <div>
+            <span class="studio-dialog__kicker" id="lightbox-meta">Diptych Studies · 2026</span>
+            <h2 class="studio-dialog__title" id="lightbox-title">Artwork Study</h2>
+          </div>
+          <button
+            type="button"
+            class="studio-dialog__close"
+            data-modal-close
+            aria-label="Close artwork lightbox"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="studio-dialog__body">
+          <div class="lightbox-stage" id="lightbox-stage"></div>
+
+          <div class="lightbox-details">
+            <div>
+              <p class="lightbox-summary" id="lightbox-summary"></p>
+              <p class="lightbox-notes" id="lightbox-notes"></p>
+            </div>
+            <div>
+              <p class="lightbox-tools-title">Tools &amp; Technique</p>
+              <div class="lightbox-tools" id="lightbox-tools"></div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="studio-dialog__footer">
+          <button type="button" class="btn btn--ghost btn--sm" id="lightbox-prev">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12.5 5L7.5 10l5 5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Previous</span>
+          </button>
+          <span class="mono-data" id="lightbox-index">01 / 08</span>
+          <button type="button" class="btn btn--ghost btn--sm" id="lightbox-next">
+            <span>Next</span>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </footer>
+      </div>
+    </dialog>
+
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

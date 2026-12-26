@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Yuan Visuals — Lusion × Mat Voyce Design Tokens
+   High-voltage obsidian + editorial bone contrast, electric cobalt & hyper flame
+   accents, expressive kinetic display typography, and fluid physics easing.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Core Dark Studio Palette */
+  --dark-bg: #06070b;
+  --dark-surface: #0e1018;
+  --dark-raised: #161926;
+  --dark-border: rgba(255, 255, 255, 0.11);
+  --dark-border-strong: rgba(255, 255, 255, 0.22);
+  --dark-text: #f7f7f4;
+  --dark-text-soft: #d5d8e2;
+  --dark-muted: #9399ad;
+
+  /* Bold Editorial Light Magazine Palette (alternating high-contrast blocks) */
+  --light-bg: #f3efe6;
+  --light-bg-alt: #f7f4ed;
+  --light-surface: #ffffff;
+  --light-raised: #eae4d8;
+  --light-border: rgba(9, 11, 18, 0.13);
+  --light-border-strong: rgba(9, 11, 18, 0.28);
+  --light-text: #090b12;
+  --light-text-soft: #262b38;
+  --light-muted: #52596b;
+
+  /* High-Energy Studio Accents */
+  --electric: #2554ff;
+  --electric-bright: #4f78ff;
+  --electric-glow: rgba(37, 84, 255, 0.34);
+  --flame: #ff3b1f;
+  --flame-glow: rgba(255, 59, 31, 0.32);
+  --mint: #22d39b;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-marquee: "Syne", "Bricolage Grotesque", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Expressive Kinetic Scale */
+  --text-hero: clamp(38px, 6.4vw, 102px);
+  --text-h2: clamp(34px, 4.6vw, 68px);
+  --text-h3: clamp(20px, 1.8vw, 26px);
+  --text-body: 16px;
+
+  /* Layout & 8px Grid */
+  --max-content: 1320px;
+  --gutter: 32px;
+  --section-pad: clamp(76px, 8.5vw, 128px);
+  --header-h: 72px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Physics & Motion Curves */
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-jelly: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Elevation */
+  --shadow-dark: 0 28px 72px -18px rgba(0, 0, 0, 0.78);
+  --shadow-light: 0 24px 60px -18px rgba(9, 11, 18, 0.14);
+  --shadow-modal: 0 44px 120px rgba(0, 0, 0, 0.86);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --gutter: 20px;
+    --header-h: 64px;
+    --radius-lg: 18px;
+  }
+}

@@ -246,7 +246,7 @@ blockquote {
   color: var(--dark-muted);
 }
 
-/* Custom Magnetic Cursor (Desktop Fine Pointer Only) */
+/* Contextual Studio Cursor Badge (Desktop Fine Pointer Only — DRAG & VIEW zones only) */
 .studio-cursor {
   position: fixed;
   top: 0;
@@ -254,32 +254,34 @@ blockquote {
   z-index: 450;
   pointer-events: none;
   opacity: 0;
+  visibility: hidden;
   transform: translate3d(-100px, -100px, 0);
   will-change: transform, opacity;
-  transition: opacity 220ms var(--ease-expo);
+  transition: opacity 200ms var(--ease-expo), visibility 200ms var(--ease-expo);
 }
 
-.studio-cursor.is-visible {
+.studio-cursor.is-visible[data-state="drag"],
+.studio-cursor.is-visible[data-state="view"] {
   opacity: 1;
+  visibility: visible;
 }
 
 .studio-cursor__bubble {
-  width: 14px;
-  height: 14px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
-  background: #ffffff;
-  border: 1.5px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 1.5px solid transparent;
+  transform: translate(-50%, -50%) scale(0.55);
   display: flex;
   align-items: center;
   justify-content: center;
   transition:
-    width 320ms var(--ease-jelly),
-    height 320ms var(--ease-jelly),
-    background-color 220ms var(--ease-expo),
-    border-color 220ms var(--ease-expo),
-    transform 240ms var(--ease-expo);
+    width 300ms var(--ease-jelly),
+    height 300ms var(--ease-jelly),
+    background-color 200ms var(--ease-expo),
+    border-color 200ms var(--ease-expo),
+    transform 280ms var(--ease-jelly);
 }
 
 .studio-cursor__label {
@@ -295,32 +297,26 @@ blockquote {
   white-space: nowrap;
 }
 
-.studio-cursor[data-state="pointer"] .studio-cursor__bubble {
-  width: 40px;
-  height: 40px;
-  background: rgba(37, 84, 255, 0.22);
-  border-color: var(--electric-bright);
-  backdrop-filter: blur(4px);
-}
-
-.studio-cursor[data-state="drag"] .studio-cursor__bubble {
-  width: 78px;
-  height: 78px;
+.studio-cursor.is-visible[data-state="drag"] .studio-cursor__bubble {
+  width: 76px;
+  height: 76px;
   background: var(--electric);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 12px 36px var(--electric-glow);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 12px 34px var(--electric-glow);
+  transform: translate(-50%, -50%) scale(1);
 }
 
-.studio-cursor[data-state="view"] .studio-cursor__bubble {
-  width: 78px;
-  height: 78px;
+.studio-cursor.is-visible[data-state="view"] .studio-cursor__bubble {
+  width: 76px;
+  height: 76px;
   background: var(--flame);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 12px 36px var(--flame-glow);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 12px 34px var(--flame-glow);
+  transform: translate(-50%, -50%) scale(1);
 }
 
-.studio-cursor[data-state="drag"] .studio-cursor__label,
-.studio-cursor[data-state="view"] .studio-cursor__label {
+.studio-cursor.is-visible[data-state="drag"] .studio-cursor__label,
+.studio-cursor.is-visible[data-state="view"] .studio-cursor__label {
   opacity: 1;
   transform: scale(1);
 }

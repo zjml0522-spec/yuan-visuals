@@ -1,42 +1,144 @@
 /**
- * Lusion-grade Real-Time Three.js WebGL 3D Hero Stage.
- * Renders an iridescent liquid-chrome & refractive glass abstract sculpture
- * lit by a procedural multi-softbox studio environment map, with 60fps mouse
- * parallax, gravitational drift, dynamic light tracking, and mobile GPU throttling.
+ * Cinematic Dark Silk / Atmospheric Fluid GLSL Fragment Shader Hero Background.
+ * Renders slow-moving, low-saturation charcoal obsidian silk folds with subtle
+ * cool slate-blue & warm dark-amber light drift, fine organic 35mm film grain,
+ * and damped mouse fluid perturbation + parallax at 60fps.
+ * Zero 3D primitive meshes, zero neon lights, zero glossy plastic highlights.
  */
 
 import * as THREE from "three";
 
-function createStudioEnvironment(renderer) {
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  pmrem.compileEquirectangularShader();
+const VERTEX_SHADER = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = vec4(position.xy, 0.0, 1.0);
+  }
+`;
 
-  const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x05060b);
+function createFragmentShader(octaves = 4) {
+  return /* glsl */ `
+    precision highp float;
 
-  // Studio softbox light panels in pure white, electric cobalt, cyan, and hyper flame
-  const panels = [
-    { pos: [0, 7, 2], rot: [Math.PI / 2, 0, 0], size: [14, 8], color: 0xffffff, intensity: 4.0 },
-    { pos: [-7, 2, 4], rot: [0, Math.PI / 2.6, 0], size: [10, 8], color: 0x2554ff, intensity: 6.5 },
-    { pos: [7, -1, 3], rot: [0, -Math.PI / 2.6, 0], size: [10, 7], color: 0xff3b1f, intensity: 5.5 },
-    { pos: [2, 3, -7], rot: [0, 0, 0], size: [12, 8], color: 0x5cc8ff, intensity: 4.5 },
-    { pos: [0, -7, 2], rot: [-Math.PI / 2, 0, 0], size: [12, 8], color: 0x1a2a5c, intensity: 2.5 },
-  ];
+    varying vec2 vUv;
 
-  panels.forEach(({ pos, rot, size, color, intensity }) => {
-    const mat = new THREE.MeshBasicMaterial({
-      color: new THREE.Color(color).multiplyScalar(intensity),
-      side: THREE.DoubleSide,
-    });
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(size[0], size[1]), mat);
-    mesh.position.set(...pos);
-    mesh.rotation.set(...rot);
-    envScene.add(mesh);
-  });
+    uniform float uTime;
+    uniform vec2 uResolution;
+    uniform vec2 uMouse;
+    uniform vec2 uMouseVel;
+    uniform float uScroll;
 
-  const envRT = pmrem.fromScene(envScene, 0.04);
-  pmrem.dispose();
-  return envRT;
+    // Hash for smooth value noise & monochrome film grain
+    float hash21(vec2 p) {
+      p = fract(p * vec2(123.34, 456.21));
+      p += dot(p, p + 45.32);
+      return fract(p.x * p.y);
+    }
+
+    float noise(vec2 p) {
+      vec2 i = floor(p);
+      vec2 f = fract(p);
+      vec2 u = f * f * (3.0 - 2.0 * f);
+
+      float a = hash21(i);
+      float b = hash21(i + vec2(1.0, 0.0));
+      float c = hash21(i + vec2(0.0, 1.0));
+      float d = hash21(i + vec2(1.0, 1.0));
+
+      return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+    }
+
+    float fbm(vec2 p) {
+      float value = 0.0;
+      float amp = 0.5;
+      mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+      for (int i = 0; i < ${octaves}; i++) {
+        value += amp * noise(p);
+        p = rot * p * 2.02 + vec2(1.7, 9.2);
+        amp *= 0.5;
+      }
+      return value;
+    }
+
+    void main() {
+      vec2 uv = vUv;
+      float aspect = uResolution.x / max(1.0, uResolution.y);
+
+      // Aspect-corrected coordinates centered at origin
+      vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+      vec2 m = (uMouse - 0.5) * vec2(aspect, 1.0);
+
+      // Gentle camera parallax driven by damped pointer
+      p -= m * 0.075;
+
+      // Soft localized fluid perturbation around cursor
+      vec2 toMouse = p - m;
+      float distSq = dot(toMouse, toMouse);
+      float mouseInfluence = exp(-distSq * 2.4);
+      vec2 fluidPush = uMouseVel * mouseInfluence * 0.55 + toMouse * mouseInfluence * 0.14;
+      vec2 flowP = p * 1.45 - fluidPush;
+
+      float t = uTime * 0.095;
+
+      // Two-stage IQ domain warping for organic slow dark-silk folds
+      vec2 q = vec2(
+        fbm(flowP + vec2(t * 0.72, -t * 0.44)),
+        fbm(flowP + vec2(-t * 0.52 + 3.1, t * 0.62 + 1.4))
+      );
+
+      vec2 r = vec2(
+        fbm(flowP + 2.35 * q + vec2(1.7 - t * 0.32, 4.2 + t * 0.28)),
+        fbm(flowP + 2.15 * q + vec2(6.3 + t * 0.26, 2.8 - t * 0.35))
+      );
+
+      float f = fbm(flowP + 1.85 * r + vec2(0.0, uScroll * 0.45));
+
+      // Silk ridge luminance (matte satin fold crests, zero harsh specular glare)
+      float silkFold = pow(clamp(1.0 - abs(f * 2.0 - 1.0), 0.0, 1.0), 2.1);
+      float silkVeil = smoothstep(0.22, 0.88, f);
+      float waveCool = smoothstep(0.14, 0.84, q.x * 0.65 + r.y * 0.45);
+      float waveWarm = smoothstep(0.20, 0.86, r.x * 0.72 - q.y * 0.22);
+
+      // Restrained darkroom cinema color grading:
+      // Deep charcoal obsidian base + moody slate-blue & smoked warm-amber silk glow
+      vec3 obsidian = vec3(0.024, 0.026, 0.035);
+      vec3 charcoalFold = vec3(0.068, 0.078, 0.105);
+      vec3 coolMist = vec3(0.125, 0.215, 0.385);
+      vec3 warmAmber = vec3(0.355, 0.185, 0.088);
+      vec3 silkSheen = vec3(0.220, 0.255, 0.320);
+
+      vec3 col = mix(obsidian, charcoalFold, silkVeil * 0.85);
+
+      // Subtle directional chiaroscuro: cool nocturnal blue sweeping center-right/top,
+      // warm smoked amber glowing gently through opposing lower/mid silk folds
+      float coolMask = smoothstep(-0.70, 0.72, p.x * 0.52 + p.y * 0.42 + 0.18);
+      float warmMask = smoothstep(-0.72, 0.68, -p.x * 0.42 - p.y * 0.38 + 0.20);
+
+      col += coolMist * waveCool * (0.36 + 0.52 * coolMask) * (0.48 + 0.52 * silkFold);
+      col += warmAmber * waveWarm * (0.28 + 0.48 * warmMask) * (0.42 + 0.58 * silkFold);
+
+      // Matte satin ribbon highlights tracing the dark silk crests
+      col += silkSheen * pow(silkFold, 1.85) * 0.22;
+
+      // Soft localized atmospheric lift following pointer movement
+      float cursorGlow = exp(-distSq * 2.6);
+      col += mix(coolMist, warmAmber, 0.42) * cursorGlow * 0.28;
+
+      // Calm & deepen smoothly while scrolling out of Hero
+      col = mix(col, obsidian, clamp(uScroll * 0.55, 0.0, 0.6));
+
+      // Soft cinema vignette keeping edges grounded and typography crisp
+      float vignette = smoothstep(1.42, 0.18, length((uv - 0.5) * vec2(1.22, 1.04)));
+      col *= mix(0.54, 1.0, vignette);
+
+      // Fine organic 35mm monochrome film grain (eliminates 8-bit gradient banding)
+      float grainSeed = fract(uTime * 19.37);
+      float grain = hash21(gl_FragCoord.xy + grainSeed * 137.0) - 0.5;
+      col += grain * 0.032;
+
+      gl_FragColor = vec4(max(col, vec3(0.0)), 1.0);
+    }
+  `;
 }
 
 export function initHeroWebGL() {
@@ -53,166 +155,67 @@ export function initHeroWebGL() {
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: !isMobile,
-      alpha: true,
+      antialias: false,
+      alpha: false,
+      depth: false,
+      stencil: false,
       powerPreference: isMobile ? "low-power" : "high-performance",
     });
   } catch {
     return { setScrollProgress: () => {} };
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.25;
+  const maxDpr = isMobile ? 1.25 : 1.75;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
 
   const scene = new THREE.Scene();
-  const envRT = createStudioEnvironment(renderer);
-  scene.environment = envRT.texture;
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-  const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 100);
-  camera.position.set(0, 0, isMobile ? 9.0 : 6.4);
+  const uniforms = {
+    uTime: { value: 0 },
+    uResolution: { value: new THREE.Vector2(1440, 900) },
+    uMouse: { value: new THREE.Vector2(0.58, 0.46) },
+    uMouseVel: { value: new THREE.Vector2(0.0, 0.0) },
+    uScroll: { value: 0 },
+  };
 
-  // Lights that follow cursor and highlight chrome edges
-  const ambient = new THREE.AmbientLight(0x8fa8ff, 0.45);
-  scene.add(ambient);
-
-  const cobaltLight = new THREE.PointLight(0x3a6bff, 28, 22);
-  cobaltLight.position.set(-4.2, 2.8, 3.6);
-  scene.add(cobaltLight);
-
-  const flameLight = new THREE.PointLight(0xff4224, 24, 20);
-  flameLight.position.set(4.5, -2.4, 3.2);
-  scene.add(flameLight);
-
-  const pointerLight = new THREE.PointLight(0xdbe8ff, 18, 16);
-  pointerLight.position.set(0, 0, 4.2);
-  scene.add(pointerLight);
-
-  // Master floating sculpture group
-  const rootGroup = new THREE.Group();
-  rootGroup.position.set(isMobile ? 0 : 1.05, isMobile ? 0.35 : 0.18, 0);
-  scene.add(rootGroup);
-
-  // 1. Primary Iridescent Liquid-Chrome Twisted Sculpture
-  const knotGeo = new THREE.TorusKnotGeometry(
-    1.35,
-    0.42,
-    isMobile ? 110 : 200,
-    isMobile ? 24 : 40,
-    2,
-    3
-  );
-  const chromeMat = new THREE.MeshPhysicalMaterial({
-    color: 0x101424,
-    metalness: 0.96,
-    roughness: 0.06,
-    iridescence: 1.0,
-    iridescenceIOR: 1.48,
-    iridescenceThicknessRange: [180, 640],
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.03,
-    envMapIntensity: 1.9,
-  });
-  const sculpture = new THREE.Mesh(knotGeo, chromeMat);
-  rootGroup.add(sculpture);
-
-  // 2. Refractive Glass Orbital Halo Ring
-  const haloGeo = new THREE.TorusGeometry(2.22, 0.055, isMobile ? 16 : 28, isMobile ? 72 : 128);
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xdbe8ff,
-    metalness: 0.12,
-    roughness: 0.04,
-    transmission: 0.88,
-    thickness: 0.8,
-    ior: 1.52,
-    iridescence: 0.85,
-    iridescenceIOR: 1.32,
-    clearcoat: 1.0,
-    envMapIntensity: 2.0,
-  });
-  const haloRing = new THREE.Mesh(haloGeo, glassMat);
-  haloRing.rotation.x = Math.PI * 0.34;
-  haloRing.rotation.y = Math.PI * 0.16;
-  rootGroup.add(haloRing);
-
-  // 3. Floating Liquid-Chrome & Electric Glass Satellites
-  const satCount = isMobile ? 3 : 6;
-  const satellites = [];
-  const satGeo = new THREE.IcosahedronGeometry(0.24, isMobile ? 2 : 3);
-  const flameOrbMat = new THREE.MeshPhysicalMaterial({
-    color: 0xff3b1f,
-    metalness: 0.72,
-    roughness: 0.12,
-    iridescence: 0.9,
-    clearcoat: 1.0,
-    envMapIntensity: 1.8,
-  });
-  const cobaltOrbMat = new THREE.MeshPhysicalMaterial({
-    color: 0x2554ff,
-    metalness: 0.78,
-    roughness: 0.1,
-    iridescence: 1.0,
-    clearcoat: 1.0,
-    envMapIntensity: 1.8,
+  const material = new THREE.ShaderMaterial({
+    vertexShader: VERTEX_SHADER,
+    fragmentShader: createFragmentShader(isMobile ? 3 : 4),
+    uniforms,
+    depthWrite: false,
+    depthTest: false,
   });
 
-  for (let i = 0; i < satCount; i++) {
-    const mat = i % 3 === 0 ? flameOrbMat : i % 3 === 1 ? cobaltOrbMat : chromeMat;
-    const mesh = new THREE.Mesh(satGeo, mat);
-    const scale = 0.55 + (i % 3) * 0.35;
-    mesh.scale.setScalar(scale);
-    rootGroup.add(mesh);
-    satellites.push({
-      mesh,
-      radius: 2.35 + (i % 3) * 0.48,
-      speed: 0.35 + i * 0.08,
-      phase: (i / satCount) * Math.PI * 2,
-      yAmp: 0.55 + (i % 2) * 0.45,
-    });
-  }
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+  scene.add(quad);
 
-  // 4. Subtle Atmospheric Depth Dust Motes
-  const dustCount = isMobile ? 55 : 140;
-  const dustPositions = new Float32Array(dustCount * 3);
-  for (let i = 0; i < dustCount; i++) {
-    dustPositions[i * 3] = (Math.random() - 0.5) * 14;
-    dustPositions[i * 3 + 1] = (Math.random() - 0.5) * 9;
-    dustPositions[i * 3 + 2] = (Math.random() - 0.5) * 7 - 1.5;
-  }
-  const dustGeo = new THREE.BufferGeometry();
-  dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
-  const dustMat = new THREE.PointsMaterial({
-    color: 0xb8ccff,
-    size: isMobile ? 0.04 : 0.032,
-    transparent: true,
-    opacity: 0.52,
-  });
-  const dust = new THREE.Points(dustGeo, dustMat);
-  scene.add(dust);
-
-  // Resize management
   function resize() {
     const rect = heroSection.getBoundingClientRect();
     const w = Math.max(1, Math.round(rect.width));
     const h = Math.max(1, Math.round(rect.height));
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
+    const dpr = renderer.getPixelRatio();
+    uniforms.uResolution.value.set(w * dpr, h * dpr);
   }
   resize();
   window.addEventListener("resize", resize, { passive: true });
 
-  // Mouse parallax + gravitational pull state
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-  let scrollProgress = 0;
+  // Damped pointer & velocity state for soft silk fluid perturbation
+  const pointer = { x: 0.58, y: 0.46, tx: 0.58, ty: 0.46, vx: 0, vy: 0 };
   let isVisible = true;
 
   if (!isMobile && !prefersReduced) {
     window.addEventListener(
       "pointermove",
       (event) => {
-        pointer.tx = (event.clientX / window.innerWidth) * 2 - 1;
-        pointer.ty = -((event.clientY / window.innerHeight) * 2 - 1);
+        if (event.pointerType !== "mouse") return;
+        const rect = heroSection.getBoundingClientRect();
+        if (rect.height <= 0) return;
+        const nx = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const ny = Math.max(0, Math.min(1, 1 - (event.clientY - rect.top) / rect.height));
+        pointer.tx = nx;
+        pointer.ty = ny;
       },
       { passive: true }
     );
@@ -229,66 +232,42 @@ export function initHeroWebGL() {
   }
 
   const clock = new THREE.Clock();
-  const baseX = isMobile ? 0 : 1.05;
-  const baseY = isMobile ? 0.35 : 0.18;
 
   function renderFrame() {
     requestAnimationFrame(renderFrame);
     if (!isVisible || document.hidden) return;
 
-    const t = prefersReduced ? 0.6 : clock.getElapsedTime();
+    const elapsed = clock.getElapsedTime();
+    uniforms.uTime.value = elapsed;
 
-    // Smooth pointer inertia
-    pointer.x += (pointer.tx - pointer.x) * 0.06;
-    pointer.y += (pointer.ty - pointer.y) * 0.06;
+    const dx = pointer.tx - pointer.x;
+    const dy = pointer.ty - pointer.y;
+    pointer.x += dx * 0.055;
+    pointer.y += dy * 0.055;
+    pointer.vx += (dx * 1.4 - pointer.vx) * 0.09;
+    pointer.vy += (dy * 1.4 - pointer.vy) * 0.09;
 
-    // Gravitational offset & parallax tilt
-    rootGroup.position.x = baseX + pointer.x * 0.55;
-    rootGroup.position.y = baseY + pointer.y * 0.36 + Math.sin(t * 0.9) * 0.12 - scrollProgress * 1.1;
-    rootGroup.position.z = -scrollProgress * 2.2;
-
-    sculpture.rotation.x = t * 0.24 + pointer.y * 0.55 + scrollProgress * 1.4;
-    sculpture.rotation.y = t * 0.32 + pointer.x * 0.65 + scrollProgress * 1.8;
-    sculpture.rotation.z = Math.sin(t * 0.45) * 0.18;
-
-    // Gentle organic scale breathing
-    const breath = 1 + Math.sin(t * 1.35) * 0.025;
-    sculpture.scale.setScalar(breath);
-
-    haloRing.rotation.z = -t * 0.28 + pointer.x * 0.3;
-    haloRing.rotation.x = Math.PI * 0.34 + pointer.y * 0.24;
-
-    satellites.forEach((sat) => {
-      const a = t * sat.speed + sat.phase;
-      sat.mesh.position.set(
-        Math.cos(a) * sat.radius,
-        Math.sin(a * 1.25) * sat.yAmp,
-        Math.sin(a) * sat.radius * 0.65
-      );
-      sat.mesh.rotation.x = a;
-      sat.mesh.rotation.y = a * 0.8;
-    });
-
-    pointerLight.position.x = pointer.x * 4.5 + 1.0;
-    pointerLight.position.y = pointer.y * 3.5;
-
-    dust.rotation.y = t * 0.03 + pointer.x * 0.08;
-    dust.rotation.x = pointer.y * 0.06;
+    uniforms.uMouse.value.set(pointer.x, pointer.y);
+    uniforms.uMouseVel.value.set(
+      Math.max(-0.45, Math.min(0.45, pointer.vx)),
+      Math.max(-0.45, Math.min(0.45, pointer.vy))
+    );
 
     renderer.render(scene, camera);
   }
 
-  // Render immediate crisp first frame even if reduced motion is active
+  // Render crisp initial frame immediately (supports reduced motion gracefully)
+  uniforms.uTime.value = 1.6;
   renderer.render(scene, camera);
+
   if (!prefersReduced) {
     requestAnimationFrame(renderFrame);
   }
 
   return {
     setScrollProgress(p) {
-      scrollProgress = Math.max(0, Math.min(1, p));
+      uniforms.uScroll.value = Math.max(0, Math.min(1, p));
       if (prefersReduced) {
-        rootGroup.position.y = baseY - scrollProgress * 0.8;
         renderer.render(scene, camera);
       }
     },

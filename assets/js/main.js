@@ -88,20 +88,35 @@ function initHeroReel(plates = []) {
       }
     });
 
-    if (titleEl) titleEl.textContent = plate.caption || "";
-
     if (instant || prefersReduced()) {
+      if (titleEl) {
+        titleEl.textContent = plate.caption || "";
+        titleEl.style.opacity = "1";
+      }
       imgEl.src = plate.image;
       imgEl.alt = plate.alt || plate.caption;
+      imgEl.classList.remove("is-swapping");
       return;
     }
 
     imgEl.classList.add("is-swapping");
+    if (titleEl) titleEl.style.opacity = "0";
     window.setTimeout(() => {
+      let revealed = false;
+      const reveal = () => {
+        if (revealed) return;
+        revealed = true;
+        if (titleEl) {
+          titleEl.textContent = plate.caption || "";
+          titleEl.style.opacity = "1";
+        }
+        requestAnimationFrame(() => imgEl.classList.remove("is-swapping"));
+      };
+      imgEl.onload = reveal;
       imgEl.src = plate.image;
       imgEl.alt = plate.alt || plate.caption;
-      requestAnimationFrame(() => imgEl.classList.remove("is-swapping"));
-    }, 120);
+      if (imgEl.complete) reveal();
+    }, 150);
   }
 
   requestAnimationFrame(() => selectPlate(0, false, true));

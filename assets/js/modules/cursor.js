@@ -1,7 +1,7 @@
 /**
- * Custom Magnetic Studio Cursor & Magnetic Button Pull (Desktop Fine Pointer Only).
- * Morphs into Electric Cobalt "DRAG" on Before/After slider, Hyper Flame "VIEW" on
- * Gallery cards, and magnetically pulls interactive CTAs with elastic spring snap-back.
+ * Contextual Studio Interactive Cursor & Magnetic Button Pull (Desktop Fine Pointer Only).
+ * Displays ONLY intentional "DRAG" (Before/After slider) and "VIEW" (Gallery cards)
+ * floating badges — zero stray idle white dot lingering over text or sections.
  */
 
 import gsap from "gsap";
@@ -17,68 +17,77 @@ export function initMagneticCursor() {
     return;
   }
 
-  const moveX = gsap.quickTo(cursorEl, "x", { duration: 0.22, ease: "power3.out" });
-  const moveY = gsap.quickTo(cursorEl, "y", { duration: 0.22, ease: "power3.out" });
+  const moveX = gsap.quickTo(cursorEl, "x", { duration: 0.2, ease: "power3.out" });
+  const moveY = gsap.quickTo(cursorEl, "y", { duration: 0.2, ease: "power3.out" });
 
-  let visible = false;
+  let lastX = -1000;
+  let lastY = -1000;
 
-  function setCursorState(state, text = "") {
+  function setCursorBadge(state, text) {
     if (state) {
       cursorEl.dataset.state = state;
+      if (labelEl) labelEl.textContent = text;
+      cursorEl.classList.add("is-visible");
     } else {
       delete cursorEl.dataset.state;
+      if (labelEl) labelEl.textContent = "";
+      cursorEl.classList.remove("is-visible");
     }
-    if (labelEl) {
-      labelEl.textContent = text;
+  }
+
+  function evaluateTarget(target) {
+    if (!(target instanceof Element)) {
+      setCursorBadge("", "");
+      return;
     }
+
+    if (target.closest('[data-cursor="drag"]')) {
+      setCursorBadge("drag", "DRAG");
+      return;
+    }
+
+    if (target.closest('[data-cursor="view"]')) {
+      setCursorBadge("view", "VIEW");
+      return;
+    }
+
+    setCursorBadge("", "");
   }
 
   window.addEventListener(
     "pointermove",
     (event) => {
       if (event.pointerType !== "mouse") return;
-      if (!visible) {
-        visible = true;
-        cursorEl.classList.add("is-visible");
-      }
-      moveX(event.clientX);
-      moveY(event.clientY);
+      lastX = event.clientX;
+      lastY = event.clientY;
+      moveX(lastX);
+      moveY(lastY);
+      evaluateTarget(event.target);
+    },
+    { passive: true }
+  );
 
-      const target = event.target instanceof Element ? event.target : null;
-      if (!target) {
-        setCursorState("", "");
+  // Immediately clear or update contextual badge on scroll so nothing ever lingers over sections
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (lastX < 0 || lastY < 0) {
+        setCursorBadge("", "");
         return;
       }
-
-      const dragZone = target.closest('[data-cursor="drag"]');
-      if (dragZone) {
-        setCursorState("drag", "DRAG");
-        return;
-      }
-
-      const viewZone = target.closest('[data-cursor="view"]');
-      if (viewZone) {
-        setCursorState("view", "VIEW");
-        return;
-      }
-
-      const interactive = target.closest("a, button, [role='tab'], [role='slider']");
-      if (interactive) {
-        setCursorState("pointer", "");
-        return;
-      }
-
-      setCursorState("", "");
+      const under = document.elementFromPoint(lastX, lastY);
+      evaluateTarget(under);
     },
     { passive: true }
   );
 
   document.addEventListener("mouseleave", () => {
-    visible = false;
-    cursorEl.classList.remove("is-visible");
+    lastX = -1000;
+    lastY = -1000;
+    setCursorBadge("", "");
   });
 
-  // Bind magnetic attraction on buttons & key controls (delegated & dynamic-safe)
+  // Bind magnetic attraction on interactive CTAs (delegated & dynamic-safe)
   function bindMagnetic(el) {
     if (el.dataset.magneticBound) return;
     el.dataset.magneticBound = "true";
@@ -91,8 +100,8 @@ export function initMagneticCursor() {
       const rect = el.getBoundingClientRect();
       const dx = (e.clientX - (rect.left + rect.width * 0.5)) / (rect.width * 0.5);
       const dy = (e.clientY - (rect.top + rect.height * 0.5)) / (rect.height * 0.5);
-      pullX(dx * 7);
-      pullY(dy * 5);
+      pullX(dx * 6);
+      pullY(dy * 4);
     });
 
     el.addEventListener("pointerleave", () => {
@@ -112,7 +121,6 @@ export function initMagneticCursor() {
 
   scanMagnetic();
 
-  // Catch dynamically rendered product / gallery / social buttons
   const mo = new MutationObserver(() => scanMagnetic());
   mo.observe(document.body, { childList: true, subtree: true });
 }

@@ -195,11 +195,12 @@
   box-shadow: 0 6px 20px -4px var(--electric-glow);
   pointer-events: none;
   opacity: 0;
-  will-change: transform, width, height;
+  will-change: left, top, width, height, opacity;
   transition:
-    transform 380ms var(--ease-expo),
-    width 380ms var(--ease-expo),
-    height 380ms var(--ease-expo),
+    left 360ms var(--ease-expo),
+    top 360ms var(--ease-expo),
+    width 360ms var(--ease-expo),
+    height 360ms var(--ease-expo),
     opacity 180ms var(--ease-expo);
 }
 

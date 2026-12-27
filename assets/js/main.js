@@ -4,16 +4,16 @@
  * Custom Magnetic Cursor, Compare Slider, 3D KDP Book, and Gallery Lightbox.
  */
 
-import siteConfig from "../../site-config.js?v=20261227light";
-import { initNav } from "./modules/nav.js?v=20261227light";
-import { initCompareSlider } from "./modules/compare-slider.js?v=20261227light";
-import { initProducts } from "./modules/products.js?v=20261227light";
-import { initGallery } from "./modules/gallery.js?v=20261227light";
-import { copyWithFeedback } from "./modules/clipboard.js?v=20261227light";
-import { createSlidingIndicator } from "./modules/sliding-indicator.js?v=20261227light";
-import { initHeroWebGL } from "./modules/hero-webgl.js?v=20261227light";
-import { initMagneticCursor } from "./modules/cursor.js?v=20261227light";
-import { initPreloader, initLenisAndScrollMotion } from "./modules/motion-choreography.js?v=20261227light";
+import siteConfig from "../../site-config.js?v=20261227real2";
+import { initNav } from "./modules/nav.js?v=20261227real2";
+import { initCompareSlider } from "./modules/compare-slider.js?v=20261227real2";
+import { initProducts } from "./modules/products.js?v=20261227real2";
+import { initGallery } from "./modules/gallery.js?v=20261227real2";
+import { copyWithFeedback } from "./modules/clipboard.js?v=20261227real2";
+import { createSlidingIndicator } from "./modules/sliding-indicator.js?v=20261227real2";
+import { initHeroWebGL } from "./modules/hero-webgl.js?v=20261227real2";
+import { initMagneticCursor } from "./modules/cursor.js?v=20261227real2";
+import { initPreloader, initLenisAndScrollMotion } from "./modules/motion-choreography.js?v=20261227real2";
 
 const SOCIAL_LABELS = {
   x: "Follow @Yuan_Visuals on X",

@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Yuan Visuals — Unified Bright Gallery Layout & Lusion Left-Rail Spine
-   One continuous light platinum-white studio canvas (#F3F5FA) from Hero to Footer,
-   with a single flowing Electric Cobalt scroll line guiding every section out.
+   Yuan Visuals — Authentic Lusion.co Layout Architecture
+   Unified airy cool-white canvas (#F2F3FA), bold sweeping Electric-Blue ribbon
+   flowing behind oversized typography, architectural (+) crosshair dividers,
+   and sleek right-edge vertical scroll pill.
    ========================================================================== */
 
 main,
@@ -12,7 +13,9 @@ footer {
 }
 
 main {
-  background-color: var(--canvas-bg);
+  position: relative;
+  background-color: #f2f3fa;
+  overflow-x: clip;
 }
 
 .container {
@@ -22,109 +25,105 @@ main {
   padding-inline: var(--gutter);
 }
 
-/* Balanced left breathing corridor for the continuous Lusion guide line */
-main .container {
-  padding-left: clamp(58px, 6.4vw, 98px);
-  padding-right: var(--gutter);
-}
-
 .section {
   position: relative;
+  z-index: 2;
   padding-block: var(--section-pad);
-  scroll-margin-top: calc(var(--header-h) + 16px);
+  scroll-margin-top: calc(var(--header-h) + 12px);
   background: transparent;
   color: var(--ink);
 }
 
+/* Lusion Hero: Clean bright #F2F3FA margin framing a bold rounded darkroom 3D stage */
 .section--hero {
-  padding-top: calc(var(--header-h) + 20px);
-  padding-bottom: 56px;
-  min-height: min(920px, 100dvh);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding-top: calc(var(--header-h) + 14px);
+  padding-bottom: 32px;
+  min-height: 0;
+  display: block;
+}
+
+/* Lusion Bold Sweeping Continuous Electric-Blue Ribbon (flows BEHIND text & media) */
+.lusion-ribbon {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
   overflow: hidden;
 }
 
-/* Continuous Lusion Left-Side Flowing Scroll Guide Line */
-.lusion-rail {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 120px;
-  pointer-events: none;
-  z-index: 8;
-  overflow: visible;
-}
-
-.lusion-rail__svg {
+.lusion-ribbon__svg {
   width: 100%;
   height: 100%;
   display: block;
   overflow: visible;
 }
 
-.lusion-rail__track {
+.lusion-ribbon__ghost {
   fill: none;
-  stroke: rgba(11, 15, 26, 0.11);
-  stroke-width: 1.6;
+  stroke: rgba(37, 70, 255, 0.055);
+  stroke-width: 34;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.lusion-rail__active {
+.lusion-ribbon__stroke {
   fill: none;
-  stroke: url(#lusion-rail-grad);
-  stroke-width: 2.5;
+  stroke: #2244ff;
+  stroke-width: 34;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 8px rgba(37, 84, 255, 0.35));
+  stroke-linejoin: round;
 }
 
-.lusion-rail__branch {
-  fill: none;
-  stroke: rgba(11, 15, 26, 0.14);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  transition: stroke 360ms var(--ease-expo), filter 360ms var(--ease-expo);
+/* Architectural (+) Registration Crosshair Divider (authentic lusion.co detail) */
+.lusion-crosshairs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 14px;
+  color: rgba(11, 15, 26, 0.48);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  user-select: none;
 }
 
-.lusion-rail__branch.is-lit {
-  stroke: var(--electric);
-  filter: drop-shadow(0 0 5px rgba(37, 84, 255, 0.4));
+/* Minimal Right-Edge Vertical Scroll Indicator Pill (Desktop Only, lusion.co detail) */
+.lusion-scrollbar {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 132px;
+  border-radius: 999px;
+  background: rgba(11, 15, 26, 0.14);
+  z-index: 155;
+  pointer-events: none;
 }
 
-.lusion-rail__node-ring {
-  fill: var(--canvas-bg);
-  stroke: rgba(11, 15, 26, 0.24);
-  stroke-width: 1.6;
-  transition: stroke 300ms var(--ease-expo), fill 300ms var(--ease-expo);
+.lusion-scrollbar__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--ink);
+  will-change: transform;
 }
 
-.lusion-rail__node-dot {
-  fill: rgba(11, 15, 26, 0.28);
-  transition: fill 300ms var(--ease-expo);
+@media (max-width: 960px) {
+  .lusion-scrollbar {
+    display: none;
+  }
 }
 
-.lusion-rail__node.is-lit .lusion-rail__node-ring {
-  stroke: var(--electric);
-  fill: #ffffff;
-  filter: drop-shadow(0 0 8px rgba(37, 84, 255, 0.4));
-}
-
-.lusion-rail__node.is-lit .lusion-rail__node-dot {
-  fill: var(--electric);
-}
-
-.lusion-rail__tip {
-  fill: var(--electric);
-  filter: drop-shadow(0 0 8px rgba(37, 84, 255, 0.65));
-}
-
-.lusion-rail__tip-halo {
-  fill: rgba(37, 84, 255, 0.18);
-}
-
-/* Unified Section Header emerging cleanly out from the left guide line */
+/* Editorial Section Header */
 .section-header {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -137,28 +136,25 @@ main .container {
   grid-column: 1 / -1;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  justify-self: start;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(242, 243, 250, 0.88);
+  border: 1px solid rgba(11, 15, 26, 0.08);
+  backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--electric);
-}
-
-.section-header__branch {
-  display: inline-block;
-  width: 28px;
-  height: 1.6px;
-  background: linear-gradient(90deg, var(--electric) 0%, rgba(37, 84, 255, 0.28) 100%);
-  transform-origin: left center;
-  flex-shrink: 0;
+  color: var(--ink);
 }
 
 .section-header__title {
   grid-column: 1 / span 7;
   font-size: var(--text-h2);
-  line-height: 0.98;
+  line-height: 0.96;
   color: var(--ink);
 }
 
@@ -168,11 +164,12 @@ main .container {
   font-size: 16px;
   line-height: 1.55;
   justify-self: end;
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 
 .section--compare .section-header {
   max-width: 1120px;
+  margin-inline: auto;
 }
 
 @media (max-width: 960px) {
@@ -188,25 +185,15 @@ main .container {
     grid-column: 1 / -1;
     justify-self: start;
   }
-
-  .section--hero {
-    min-height: auto;
-    padding-top: calc(var(--header-h) + 20px);
-    padding-bottom: 44px;
-  }
 }
 
 @media (max-width: 768px) {
-  main .container {
-    padding-left: 34px;
-    padding-right: 18px;
+  .lusion-ribbon__ghost {
+    stroke-width: 18;
   }
 
-  .lusion-rail {
-    width: 44px;
-  }
-
-  .section-header__branch {
-    width: 16px;
+  .lusion-ribbon__stroke {
+    stroke-width: 18;
+    opacity: 0.24;
   }
 }

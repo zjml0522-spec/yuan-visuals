@@ -7,8 +7,8 @@
 :root {
   color-scheme: light;
 
-  /* Unified Bright Gallery Canvas Palette (Zero jarring section color jumps) */
-  --canvas-bg: #f3f5fa;
+  /* Unified Bright Gallery Canvas Palette (exact lusion.co cool-white tone) */
+  --canvas-bg: #f2f3fa;
   --canvas-tint: #eaeff8;
   --surface: #ffffff;
   --surface-glass: rgba(255, 255, 255, 0.82);

@@ -1,11 +1,12 @@
 /**
- * Master Motion Choreography (Unified Lusion Single-Canvas Architecture):
- * - Opening Preloader Curtain (00 -> 100 + elastic Hero display entrance)
+ * Master Motion Choreography (Authentic Lusion.co Architecture):
+ * - Opening Preloader Curtain (00 -> 100 + elastic Hero reveal)
  * - Lenis inertial smooth scroll synchronized with GSAP ScrollTrigger
- * - Continuous Left-Side Lusion Scroll Guide Thread (dynamic curved SVG spine
- *   drawn 1:1 with scroll progress, glowing live tip, lit chapter nodes & branches)
- * - Left-to-right topic & card emergence guided directly out of the left line
- * - Scroll-velocity Kinetic Marquee, 3D floating KDP book & 3D tilt Gallery cards
+ * - Lusion's Bold Sweeping Continuous Electric-Blue Ribbon (34px thick, flowing
+ *   organically behind oversized display headlines and curving seamlessly down
+ *   through Transform, Products, Works & Commissions — scrubbed 1:1 with scroll!)
+ * - Minimal Right-Edge Vertical Scroll Indicator Pill
+ * - 3D Floating KDP Book + 3D Tilt Gallery Cards + Smooth Scroll Reveals
  */
 
 import gsap from "gsap";
@@ -33,7 +34,7 @@ export function initPreloader(onRevealHero) {
     const reel = document.querySelector(".hero__reel");
     if (immediate || prefersReduced) {
       gsap.set(words, { yPercent: 0, opacity: 1, rotate: 0 });
-      if (reel) gsap.set(reel, { x: 0, opacity: 1, scale: 1 });
+      if (reel) gsap.set(reel, { y: 0, opacity: 1, scale: 1 });
       if (typeof onRevealHero === "function") onRevealHero();
       return;
     }
@@ -57,9 +58,9 @@ export function initPreloader(onRevealHero) {
     if (reel) {
       tl.fromTo(
         reel,
-        { x: -24, opacity: 0, scale: 0.96 },
+        { y: 28, opacity: 0, scale: 0.96 },
         {
-          x: 0,
+          y: 0,
           opacity: 1,
           scale: 1,
           duration: 0.82,
@@ -112,227 +113,111 @@ export function initPreloader(onRevealHero) {
 }
 
 /**
- * Dynamically builds & animates the continuous Lusion-style Left Scroll Guide Line.
- * Measures exact real Y coordinates of Hero & sections 01-04, draws a smooth flowing
- * S-curve SVG spline along the left corridor, scrubs its glowing active stroke 1:1 with
- * scroll, and lights up each chapter node & horizontal connector branch as you arrive.
+ * Lusion's Iconic Bold Sweeping Electric-Blue Scroll Ribbon (34px wide curved arc).
+ * Sweeps gracefully out of the left edge behind each section's big display heading
+ * and curves organically down into the next topic — scrubbed 1:1 with scroll!
  */
-function initLusionScrollRail(prefersReduced) {
+function initLusionSweepingRibbon(prefersReduced) {
   const mainEl = document.getElementById("main-content");
-  const railEl = document.getElementById("lusion-rail");
-  if (!mainEl || !railEl) return;
+  const ribbonEl = document.getElementById("lusion-ribbon");
+  if (!mainEl || !ribbonEl) return;
 
-  let railTrigger = null;
+  let ribbonTrigger = null;
   let rebuildTimer = 0;
 
-  function buildRail() {
-    if (railTrigger) {
-      railTrigger.kill();
-      railTrigger = null;
+  function getOffsetTopInMain(el) {
+    let y = 0;
+    let cur = el;
+    while (cur && cur !== mainEl && cur instanceof HTMLElement) {
+      y += cur.offsetTop;
+      cur = cur.offsetParent;
+    }
+    return y;
+  }
+
+  function buildRibbon() {
+    if (ribbonTrigger) {
+      ribbonTrigger.kill();
+      ribbonTrigger = null;
     }
 
-    const mainRect = mainEl.getBoundingClientRect();
-    const totalH = Math.max(1000, Math.round(mainEl.scrollHeight));
-    const isMobile = window.innerWidth <= 768;
+    const totalW = Math.max(320, Math.round(mainEl.clientWidth));
+    const totalH = Math.max(1200, Math.round(mainEl.scrollHeight));
+    const isMobile = totalW <= 768;
 
-    // Position the vertical guide spine cleanly in the left breathing corridor
-    const firstContainer = mainEl.querySelector(".container");
-    const containerLeft = firstContainer
-      ? firstContainer.getBoundingClientRect().left - mainRect.left
-      : 0;
-    const containerPadLeft = firstContainer
-      ? parseFloat(getComputedStyle(firstContainer).paddingLeft) || (isMobile ? 34 : 72)
-      : isMobile
-        ? 34
-        : 72;
-    const contentEdgeX = containerLeft + containerPadLeft;
-    const railX = isMobile
-      ? 14
-      : Math.max(22, Math.min(contentEdgeX - 30, containerLeft + 28));
-    const swing = isMobile ? 5 : 13;
+    const heroEl = document.getElementById("hero-section");
+    const transformEl = document.getElementById("transform");
+    const productsEl = document.getElementById("products");
+    const worksEl = document.getElementById("breakdowns");
+    const commEl = document.getElementById("commissions");
+    if (!heroEl || !transformEl || !productsEl || !worksEl || !commEl) return;
 
-    // Collect exact anchor points from Hero through 01, 02, 03, 04 to end of main
-    const anchorSelectors = [
-      { id: "hero", sel: "#hero-section .hero__pill", isNode: true },
-      { id: "transform", sel: "#transform .section-header__kicker", isNode: true },
-      { id: "products", sel: "#products .section-header__kicker", isNode: true },
-      { id: "breakdowns", sel: "#breakdowns .section-header__kicker", isNode: true },
-      { id: "commissions", sel: "#commissions .section-header__kicker", isNode: true },
-    ];
+    const yHeroEnd = getOffsetTopInMain(heroEl) + heroEl.offsetHeight;
+    const yT = getOffsetTopInMain(transformEl);
+    const yP = getOffsetTopInMain(productsEl);
+    const yW = getOffsetTopInMain(worksEl);
+    const yC = getOffsetTopInMain(commEl);
 
-    function getOffsetTopInMain(el) {
-      let y = 0;
-      let cur = el;
-      while (cur && cur !== mainEl && cur instanceof HTMLElement) {
-        y += cur.offsetTop;
-        cur = cur.offsetParent;
-      }
-      return y;
-    }
+    // C1-continuous smooth sweeping arcs (M -> C -> S -> S -> S) — zero sharp elbows or kinks!
+    const leftEdge = isMobile ? -24 : -56;
+    const rightSwing1 = isMobile ? totalW * 0.48 : Math.min(totalW * 0.28, 390);
+    const leftTrough = isMobile ? totalW * 0.06 : Math.max(24, totalW * 0.05);
+    const rightSwing2 = isMobile ? totalW * 0.44 : Math.min(totalW * 0.25, 350);
+    const rightSwing3 = isMobile ? totalW * 0.42 : Math.min(totalW * 0.26, 370);
 
-    const nodes = [];
-    anchorSelectors.forEach((item) => {
-      const el = document.querySelector(item.sel);
-      if (!el) return;
-      const y = Math.round(getOffsetTopInMain(el) + el.offsetHeight * 0.5);
-      // Connect flush into section branch ticks (and cleanly up to Hero pill badge)
-      const targetX =
-        item.id === "hero"
-          ? Math.max(railX + 10, Math.round(contentEdgeX - 6))
-          : Math.max(railX + 12, Math.round(contentEdgeX + 2));
-      nodes.push({ id: item.id, y, targetX });
-    });
+    const d = [
+      // Start off-left below Hero stage & sweep in one grand silky arc behind "Original photo, reimagined."
+      `M ${leftEdge} ${(yHeroEnd + 18).toFixed(1)}`,
+      `C ${(rightSwing1 * 0.72).toFixed(1)} ${(yT - 20).toFixed(1)}, ${rightSwing1.toFixed(1)} ${(yT + 140).toFixed(1)}, ${(rightSwing1 * 0.68).toFixed(1)} ${(yT + 340).toFixed(1)}`,
+      // Smooth S-curve curving cleanly back left between Transform and Products
+      `S ${leftTrough.toFixed(1)} ${(yP - 120).toFixed(1)}, ${(rightSwing2 * 0.72).toFixed(1)} ${(yP + 130).toFixed(1)}`,
+      // Smooth S-curve sweeping behind Products & swinging gently down left into Works
+      `S ${(leftTrough + 16).toFixed(1)} ${(yW - 140).toFixed(1)}, ${(rightSwing3 * 0.78).toFixed(1)} ${(yW + 160).toFixed(1)}`,
+      // Smooth S-curve gliding through Works down behind Commissions
+      `S ${leftTrough.toFixed(1)} ${(yC - 120).toFixed(1)}, ${(rightSwing2 * 0.65).toFixed(1)} ${(yC + 170).toFixed(1)}`,
+      // Final graceful exit curving off bottom-left
+      `S ${(rightSwing2 * 0.35).toFixed(1)} ${(totalH - 140).toFixed(1)}, ${leftEdge} ${(totalH - 36).toFixed(1)}`,
+    ].join(" ");
 
-    if (nodes.length < 2) return;
-
-    const startY = Math.max(20, nodes[0].y - 54);
-    const endY = totalH - 36;
-
-    // Construct graceful continuous flowing SVG cubic Bezier path through every chapter node
-    let d = `M ${railX.toFixed(1)} ${startY.toFixed(1)}`;
-    let prevY = startY;
-
-    nodes.forEach((node, idx) => {
-      const segH = Math.max(24, node.y - prevY);
-      const dir = idx % 2 === 0 ? 1 : -1;
-      const c1x = railX + dir * (idx === 0 ? swing * 0.45 : swing);
-      const c2x = railX - dir * (idx === 0 ? swing * 0.35 : swing * 0.85);
-      const c1y = prevY + segH * 0.34;
-      const c2y = prevY + segH * 0.68;
-      d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${railX.toFixed(1)} ${node.y.toFixed(1)}`;
-      prevY = node.y;
-    });
-
-    const tailH = Math.max(40, endY - prevY);
-    d += ` C ${(railX + swing * 0.8).toFixed(1)} ${(prevY + tailH * 0.35).toFixed(1)}, ${(railX - swing * 0.5).toFixed(1)} ${(prevY + tailH * 0.72).toFixed(1)}, ${railX.toFixed(1)} ${endY.toFixed(1)}`;
-
-    const svgWidth = Math.max(120, Math.ceil(contentEdgeX + 24));
-    railEl.style.width = `${svgWidth}px`;
-    railEl.innerHTML = "";
-
+    ribbonEl.innerHTML = "";
     const svg = svgEl("svg", {
-      class: "lusion-rail__svg",
-      viewBox: `0 0 ${svgWidth} ${totalH}`,
-      width: svgWidth,
+      class: "lusion-ribbon__svg",
+      viewBox: `0 0 ${totalW} ${totalH}`,
+      width: totalW,
       height: totalH,
       preserveAspectRatio: "none",
     });
 
-    // Luminous vertical gradient for the active scroll-drawn guide thread
-    const defs = svgEl("defs");
-    const grad = svgEl("linearGradient", {
-      id: "lusion-rail-grad",
-      x1: "0",
-      y1: "0",
-      x2: "0",
-      y2: "1",
-    });
-    grad.append(
-      svgEl("stop", { offset: "0%", "stop-color": "#7DA0FF", "stop-opacity": "0.55" }),
-      svgEl("stop", { offset: "55%", "stop-color": "#2554FF", "stop-opacity": "0.95" }),
-      svgEl("stop", { offset: "100%", "stop-color": "#193CD6", "stop-opacity": "1" })
-    );
-    defs.appendChild(grad);
-    svg.appendChild(defs);
+    const ghostPath = svgEl("path", { class: "lusion-ribbon__ghost", d });
+    const strokePath = svgEl("path", { class: "lusion-ribbon__stroke", d });
+    svg.append(ghostPath, strokePath);
+    ribbonEl.appendChild(svg);
 
-    // Subtle full-length base guide thread
-    const trackPath = svgEl("path", { class: "lusion-rail__track", d });
-    // Live scroll-drawn glowing guide thread
-    const activePath = svgEl("path", { class: "lusion-rail__active", d });
-    svg.append(trackPath, activePath);
-
-    // Chapter nodes & horizontal connector branches leading straight into each section
-    const nodeRefs = nodes.map((node, idx) => {
-      const branch = svgEl("line", {
-        class: idx === 0 ? "lusion-rail__branch is-lit" : "lusion-rail__branch",
-        x1: (railX + 5).toFixed(1),
-        y1: node.y.toFixed(1),
-        x2: Math.max(railX + 10, node.targetX).toFixed(1),
-        y2: node.y.toFixed(1),
-      });
-
-      const g = svgEl("g", {
-        class: idx === 0 ? "lusion-rail__node is-lit" : "lusion-rail__node",
-      });
-      const ring = svgEl("circle", {
-        class: "lusion-rail__node-ring",
-        cx: railX.toFixed(1),
-        cy: node.y.toFixed(1),
-        r: isMobile ? "4.5" : "6",
-      });
-      const dot = svgEl("circle", {
-        class: "lusion-rail__node-dot",
-        cx: railX.toFixed(1),
-        cy: node.y.toFixed(1),
-        r: isMobile ? "1.8" : "2.4",
-      });
-      g.append(ring, dot);
-      svg.append(branch, g);
-
-      return { y: node.y, g, branch };
-    });
-
-    // Live glowing tip orb riding the active stroke end
-    const tipHalo = svgEl("circle", {
-      class: "lusion-rail__tip-halo",
-      cx: railX.toFixed(1),
-      cy: nodes[0].y.toFixed(1),
-      r: isMobile ? "7" : "10",
-    });
-    const tipCore = svgEl("circle", {
-      class: "lusion-rail__tip",
-      cx: railX.toFixed(1),
-      cy: nodes[0].y.toFixed(1),
-      r: isMobile ? "2.6" : "3.5",
-    });
-    svg.append(tipHalo, tipCore);
-    railEl.appendChild(svg);
-
-    const pathLen = activePath.getTotalLength();
-    activePath.style.strokeDasharray = `${pathLen.toFixed(1)}`;
-
-    function updateRailByScroll() {
-      const scrollY = window.scrollY;
-      const viewH = window.innerHeight;
-      const docMax = Math.max(1, document.documentElement.scrollHeight - viewH);
-      const scrollFrac = Math.max(0, Math.min(1, scrollY / docMax));
-
-      // Keep the glowing guide tip gracefully near the upper-middle reading line
-      const readingY = Math.min(endY, Math.max(nodes[0].y, scrollY + viewH * (0.28 + scrollFrac * 0.56)));
-      const normalized = Math.max(0, Math.min(1, (readingY - startY) / Math.max(1, endY - startY)));
-
-      const drawLen = pathLen * normalized;
-      activePath.style.strokeDashoffset = `${(pathLen - drawLen).toFixed(1)}`;
-
-      const pt = activePath.getPointAtLength(drawLen);
-      tipHalo.setAttribute("cx", pt.x.toFixed(1));
-      tipHalo.setAttribute("cy", pt.y.toFixed(1));
-      tipCore.setAttribute("cx", pt.x.toFixed(1));
-      tipCore.setAttribute("cy", pt.y.toFixed(1));
-
-      nodeRefs.forEach((n, idx) => {
-        const lit = idx === 0 || pt.y >= n.y - 18;
-        n.g.classList.toggle("is-lit", lit);
-        n.branch.classList.toggle("is-lit", lit);
-      });
-    }
+    const pathLen = strokePath.getTotalLength();
+    strokePath.style.strokeDasharray = `${pathLen.toFixed(1)}`;
 
     if (prefersReduced) {
-      activePath.style.strokeDashoffset = "0";
-      nodeRefs.forEach((n) => {
-        n.g.classList.add("is-lit");
-        n.branch.classList.add("is-lit");
-      });
+      strokePath.style.strokeDashoffset = "0";
       return;
     }
 
-    updateRailByScroll();
+    function updateRibbon() {
+      const scrollY = window.scrollY;
+      const viewH = window.innerHeight;
+      const startScroll = Math.max(0, yHeroEnd - viewH * 0.72);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - viewH);
+      const frac = Math.max(0, Math.min(1, (scrollY - startScroll) / Math.max(1, maxScroll - startScroll)));
+      // Keep a lively lead ahead of the viewport center so the blue arc sweeps right into view!
+      const lead = Math.min(1, frac * 1.06 + (scrollY > 120 ? 0.04 : 0));
+      strokePath.style.strokeDashoffset = `${(pathLen * (1 - lead)).toFixed(1)}`;
+    }
 
-    railTrigger = ScrollTrigger.create({
+    updateRibbon();
+    ribbonTrigger = ScrollTrigger.create({
       trigger: mainEl,
       start: "top top",
       end: "bottom bottom",
-      onUpdate: updateRailByScroll,
+      onUpdate: updateRibbon,
     });
   }
 
@@ -340,13 +225,12 @@ function initLusionScrollRail(prefersReduced) {
     if (rebuildTimer) window.clearTimeout(rebuildTimer);
     rebuildTimer = window.setTimeout(() => {
       rebuildTimer = 0;
-      buildRail();
+      buildRibbon();
       ScrollTrigger.refresh();
     }, 120);
   }
 
-  buildRail();
-
+  buildRibbon();
   if ("ResizeObserver" in window) {
     const ro = new ResizeObserver(() => scheduleRebuild());
     ro.observe(mainEl);
@@ -356,6 +240,23 @@ function initLusionScrollRail(prefersReduced) {
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => scheduleRebuild());
   }
+}
+
+function initRightScrollbar() {
+  const thumb = document.getElementById("lusion-scrollbar-thumb");
+  const track = document.getElementById("lusion-scrollbar");
+  if (!thumb || !track) return;
+
+  function sync() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const frac = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const maxTravel = Math.max(0, track.clientHeight - thumb.clientHeight);
+    thumb.style.transform = `translate3d(0, ${(frac * maxTravel).toFixed(1)}px, 0)`;
+  }
+
+  sync();
+  window.addEventListener("scroll", sync, { passive: true });
+  window.addEventListener("resize", sync, { passive: true });
 }
 
 export function initLenisAndScrollMotion(webglApi) {
@@ -410,72 +311,32 @@ export function initLenisAndScrollMotion(webglApi) {
     });
   }
 
-  // 2. Continuous Lusion Left-Side Flowing Scroll Guide Rail
-  initLusionScrollRail(prefersReduced);
+  // 2. Lusion Bold Sweeping Continuous Electric-Blue Ribbon
+  initLusionSweepingRibbon(prefersReduced);
 
-  // 3. Seamless Dark-Studio Velocity-Accelerated Marquee Ribbon
-  const marqueeTrack = document.getElementById("marquee-track");
-  if (marqueeTrack && !prefersReduced) {
-    const firstGroup = marqueeTrack.querySelector(".marquee-group");
-    let offset = 0;
-    let direction = -1;
-
-    gsap.ticker.add((_, deltaTime) => {
-      if (!firstGroup) return;
-      const groupWidth = firstGroup.offsetWidth;
-      if (groupWidth <= 0) return;
-
-      const vel = lenis ? lenis.velocity : 0;
-      if (Math.abs(vel) > 0.6) {
-        direction = vel > 0 ? -1 : 1;
-      }
-      const speed = (62 + Math.min(320, Math.abs(vel) * 14)) * (deltaTime / 1000);
-      offset += direction * speed;
-
-      if (offset <= -groupWidth) offset += groupWidth;
-      if (offset > 0) offset -= groupWidth;
-      marqueeTrack.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
-    });
-  }
+  // 3. Minimal Right-Edge Vertical Scrollbar Pill
+  initRightScrollbar();
 
   // 4. Scroll-Velocity Micro-Skew on Portfolio Gallery (Desktop only)
   const skewStage = document.getElementById("gallery-skew-stage");
   if (skewStage && isDesktopPointer && !prefersReduced && lenis) {
     const setSkew = gsap.quickTo(skewStage, "skewY", { duration: 0.42, ease: "power3.out" });
     lenis.on("scroll", ({ velocity }) => {
-      const clamped = Math.max(-2.6, Math.min(2.6, velocity * 0.075));
+      const clamped = Math.max(-2.4, Math.min(2.4, velocity * 0.07));
       setSkew(clamped);
     });
   }
 
-  // 5. Left-to-Right Sliding Emergence Guided Directly Out From the Left Line
+  // 5. Smooth Lusion-style Choreographed Reveals
   if (!prefersReduced) {
-    document.querySelectorAll(".section-header__branch").forEach((branch) => {
-      gsap.fromTo(
-        branch,
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 0.65,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: branch,
-            start: "top 88%",
-            once: true,
-          },
-        }
-      );
-    });
-
     document.querySelectorAll("[data-gsap-reveal]").forEach((el) => {
       gsap.fromTo(
         el,
-        { x: -38, y: 12, opacity: 0 },
+        { y: 36, opacity: 0 },
         {
-          x: 0,
           y: 0,
           opacity: 1,
-          duration: 0.78,
+          duration: 0.82,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: {
@@ -544,7 +405,7 @@ export function bind3DTiltCards(containerEl) {
       const rect = card.getBoundingClientRect();
       const nx = (e.clientX - rect.left) / rect.width - 0.5;
       const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(1000px) rotateX(${(-ny * 5.2).toFixed(2)}deg) rotateY(${(nx * 5.8).toFixed(2)}deg) translateY(-5px)`;
+      card.style.transform = `perspective(1000px) rotateX(${(-ny * 5.0).toFixed(2)}deg) rotateY(${(nx * 5.4).toFixed(2)}deg) translateY(-5px)`;
     });
 
     card.addEventListener("pointerleave", () => {

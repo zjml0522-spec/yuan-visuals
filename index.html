@@ -53,11 +53,11 @@
     />
 
     <!-- Modular relative stylesheets (GitHub Pages & Cloudflare Pages safe) -->
-    <link rel="stylesheet" href="assets/css/tokens.css?v=20261227light" />
-    <link rel="stylesheet" href="assets/css/base.css?v=20261227light" />
-    <link rel="stylesheet" href="assets/css/layout.css?v=20261227light" />
-    <link rel="stylesheet" href="assets/css/components.css?v=20261227light" />
-    <link rel="stylesheet" href="assets/css/sections.css?v=20261227light" />
+    <link rel="stylesheet" href="assets/css/tokens.css?v=20261227real2" />
+    <link rel="stylesheet" href="assets/css/base.css?v=20261227real2" />
+    <link rel="stylesheet" href="assets/css/layout.css?v=20261227real2" />
+    <link rel="stylesheet" href="assets/css/components.css?v=20261227real2" />
+    <link rel="stylesheet" href="assets/css/sections.css?v=20261227real2" />
 
     <!-- Vendored ESM import map for Three.js, GSAP ScrollTrigger, and Lenis -->
     <script type="importmap">
@@ -243,144 +243,121 @@
       </div>
     </div>
 
+    <!-- Minimal Right-Edge Scroll Progress Pill (lusion.co detail) -->
+    <div class="lusion-scrollbar" id="lusion-scrollbar" aria-hidden="true">
+      <div class="lusion-scrollbar__thumb" id="lusion-scrollbar-thumb"></div>
+    </div>
+
     <main id="main-content">
-      <!-- Continuous Lusion-Style Left Scroll Guide Line -->
-      <div class="lusion-rail" id="lusion-rail" aria-hidden="true"></div>
+      <!-- Lusion Bold Sweeping Continuous Electric-Blue Scroll Ribbon -->
+      <div class="lusion-ribbon" id="lusion-ribbon" aria-hidden="true"></div>
 
-      <!-- Live Liquid Glass WebGL Hero Stage -->
+      <!-- Lusion Rounded Darkroom Liquid Glass Hero Showcase on Bright #F2F3FA Page -->
       <section class="section section--hero" id="hero-section" aria-labelledby="hero-heading">
-        <div class="hero-webgl-wrap" aria-hidden="true">
-          <canvas id="hero-webgl-canvas"></canvas>
-          <div class="hero-webgl-vignette"></div>
-        </div>
-
-        <div class="container hero-inner">
-          <div class="hero__copy">
-            <span class="badge badge--electric hero__pill">
-              <span class="badge__pulse" aria-hidden="true"></span>
-              <span>AI Visual Art &amp; Motion Studio</span>
-            </span>
-
-            <h1 class="hero__title display-heading" id="hero-heading">
-              <span class="kinetic-line">
-                <span class="kinetic-word hero-reveal-item">Photos</span>
-                <span class="kinetic-word hero-reveal-item">into</span>
-              </span>
-              <span class="kinetic-line">
-                <span class="kinetic-word kinetic-word--electric hero-reveal-item">living</span>
-                <span class="kinetic-word hero-reveal-item">art.</span>
-              </span>
-              <span class="kinetic-line">
-                <span class="kinetic-word hero-reveal-item">Motion,</span>
-                <span class="kinetic-word kinetic-word--flame hero-reveal-item">decoded.</span>
-              </span>
-            </h1>
-
-            <p class="hero__lead">
-              I'm Yuan, an independent AI visual creator and After Effects motion designer. I turn everyday photographs
-              into gallery-grade artwork and unpack cinematic motion systems frame by frame.
-            </p>
-
-            <div class="hero__actions">
-              <a class="btn btn--primary" href="#products" data-magnetic="true">
-                <span>Explore products</span>
-                <svg class="btn__icon-down" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                  <path d="M10 4.5v11m0 0l4.5-4.5M10 15.5L5.5 11" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-              <a
-                class="btn btn--secondary"
-                href="https://x.com/Yuan_Visuals"
-                data-social-x
-                data-magnetic="true"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                <span>Follow @Yuan_Visuals</span>
-              </a>
+        <div class="container">
+          <div class="hero-stage-shell" id="hero-stage-shell">
+            <div class="hero-webgl-wrap" aria-hidden="true">
+              <canvas id="hero-webgl-canvas"></canvas>
+              <div class="hero-webgl-vignette"></div>
             </div>
-          </div>
 
-          <div class="hero__reel">
-            <figure class="hero-reel-card">
-              <div class="hero-reel-card__head">
-                <span class="hero-reel-card__live">
+            <div class="hero-inner">
+              <div class="hero__copy">
+                <span class="badge badge--electric hero__pill">
                   <span class="badge__pulse" aria-hidden="true"></span>
-                  <span>Studio Plate</span>
+                  <span>AI Visual Art &amp; Motion Studio</span>
                 </span>
-                <span>16:9 Live Preview</span>
+
+                <h1 class="hero__title display-heading" id="hero-heading">
+                  <span class="kinetic-line">
+                    <span class="kinetic-word hero-reveal-item">Photos</span>
+                    <span class="kinetic-word hero-reveal-item">into</span>
+                  </span>
+                  <span class="kinetic-line">
+                    <span class="kinetic-word kinetic-word--electric hero-reveal-item">living</span>
+                    <span class="kinetic-word hero-reveal-item">art.</span>
+                  </span>
+                  <span class="kinetic-line">
+                    <span class="kinetic-word hero-reveal-item">Motion,</span>
+                    <span class="kinetic-word kinetic-word--flame hero-reveal-item">decoded.</span>
+                  </span>
+                </h1>
+
+                <p class="hero__lead">
+                  I'm Yuan, an independent AI visual creator and After Effects motion designer. I turn everyday
+                  photographs into gallery-grade artwork and unpack cinematic motion systems frame by frame.
+                </p>
+
+                <div class="hero__actions">
+                  <a class="btn btn--primary" href="#products" data-magnetic="true">
+                    <span>Explore products</span>
+                    <svg class="btn__icon-down" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path d="M10 4.5v11m0 0l4.5-4.5M10 15.5L5.5 11" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                  <a
+                    class="btn btn--secondary"
+                    href="https://x.com/Yuan_Visuals"
+                    data-social-x
+                    data-magnetic="true"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                    <span>Follow @Yuan_Visuals</span>
+                  </a>
+                </div>
               </div>
 
-              <div class="hero-reel-card__viewport">
-                <img
-                  id="hero-artwork-img"
-                  class="hero-reel-card__img"
-                  src="assets/img/gallery/gallery-07-painterly-autumn-river.png"
-                  alt="Golden autumn forest river transformed into a luminous plein-air gouache painting with delicate chalk sky notes"
-                  width="1080"
-                  height="608"
-                />
-              </div>
+              <div class="hero__reel">
+                <figure class="hero-reel-card">
+                  <div class="hero-reel-card__head">
+                    <span class="hero-reel-card__live">
+                      <span class="badge__pulse" aria-hidden="true"></span>
+                      <span>Studio Plate</span>
+                    </span>
+                    <span>16:9 Live Preview</span>
+                  </div>
 
-              <figcaption class="hero-reel-card__dock">
-                <span class="hero-reel-card__title" id="hero-reel-title">Sunlit Larch River — Gouache &amp; Chalk</span>
-                <div
-                  class="segmented-control hero-reel-card__switcher"
-                  id="hero-stage-switcher"
-                  role="tablist"
-                  aria-label="Featured studio plates"
-                ></div>
-              </figcaption>
-            </figure>
+                  <div class="hero-reel-card__viewport">
+                    <img
+                      id="hero-artwork-img"
+                      class="hero-reel-card__img"
+                      src="assets/img/gallery/gallery-07-painterly-autumn-river.png"
+                      alt="Golden autumn forest river transformed into a luminous plein-air gouache painting with delicate chalk sky notes"
+                      width="1080"
+                      height="608"
+                    />
+                  </div>
+
+                  <figcaption class="hero-reel-card__dock">
+                    <span class="hero-reel-card__title" id="hero-reel-title">Sunlit Larch River — Gouache &amp; Chalk</span>
+                    <div
+                      class="segmented-control hero-reel-card__switcher"
+                      id="hero-stage-switcher"
+                      role="tablist"
+                      aria-label="Featured studio plates"
+                    ></div>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Scroll-Velocity Kinetic Marquee Band -->
-      <div class="marquee-band" aria-hidden="true">
-        <div class="marquee-track" id="marquee-track">
-          <div class="marquee-group">
-            <span class="marquee-item">AI Visual Art</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">After Effects Motion</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">Photo To Art</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">3D Cutaways</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">Prompt Systems</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">Yuan Visuals</span>
-            <span class="marquee-sep"></span>
-          </div>
-          <div class="marquee-group">
-            <span class="marquee-item">AI Visual Art</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">After Effects Motion</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">Photo To Art</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">3D Cutaways</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">Prompt Systems</span>
-            <span class="marquee-sep"></span>
-            <span class="marquee-item">Yuan Visuals</span>
-            <span class="marquee-sep"></span>
-          </div>
-        </div>
+      <!-- Architectural Crosshair Divider (lusion.co detail) -->
+      <div class="container lusion-crosshairs" aria-hidden="true">
+        <span>+</span><span>+</span><span>+</span><span>+</span><span>+</span>
       </div>
 
       <!-- Interactive Before/After Studio (Unified Dark Canvas) -->
       <section class="section section--compare" id="transform" aria-labelledby="transform-heading">
         <div class="container">
           <div class="section-header" data-gsap-reveal>
-            <span class="section-header__kicker">
-              <span class="section-header__branch" aria-hidden="true"></span>
-              <span>01 // Interactive Transformation</span>
-            </span>
+            <span class="section-header__kicker">01 // Interactive Transformation</span>
             <h2 class="section-header__title display-heading" id="transform-heading">
               Original photo, reimagined.
             </h2>
@@ -466,14 +443,16 @@
         </div>
       </section>
 
+      <!-- Architectural Crosshair Divider -->
+      <div class="container lusion-crosshairs" aria-hidden="true">
+        <span>+</span><span>+</span><span>+</span><span>+</span><span>+</span>
+      </div>
+
       <!-- Digital Products Showcase (Unified Dark Canvas + 3D Floating Book) -->
       <section class="section" id="products" aria-labelledby="products-heading">
         <div class="container">
           <div class="section-header" data-gsap-reveal>
-            <span class="section-header__kicker">
-              <span class="section-header__branch" aria-hidden="true"></span>
-              <span>02 // Digital Products</span>
-            </span>
+            <span class="section-header__kicker">02 // Digital Products</span>
             <h2 class="section-header__title display-heading" id="products-heading">
               Books, rigs, and prompt systems.
             </h2>
@@ -513,14 +492,16 @@
         </div>
       </section>
 
+      <!-- Architectural Crosshair Divider -->
+      <div class="container lusion-crosshairs" aria-hidden="true">
+        <span>+</span><span>+</span><span>+</span><span>+</span><span>+</span>
+      </div>
+
       <!-- Selected Works & Visual Breakdowns (Unified Dark Canvas + 3D Tilt + Skew) -->
       <section class="section" id="breakdowns" aria-labelledby="breakdowns-heading">
         <div class="container">
           <div class="section-header" data-gsap-reveal>
-            <span class="section-header__kicker">
-              <span class="section-header__branch" aria-hidden="true"></span>
-              <span>03 // Selected Works</span>
-            </span>
+            <span class="section-header__kicker">03 // Selected Works</span>
             <h2 class="section-header__title display-heading" id="breakdowns-heading">
               Pure-frame plates and breakdowns.
             </h2>
@@ -541,14 +522,16 @@
         </div>
       </section>
 
+      <!-- Architectural Crosshair Divider -->
+      <div class="container lusion-crosshairs" aria-hidden="true">
+        <span>+</span><span>+</span><span>+</span><span>+</span><span>+</span>
+      </div>
+
       <!-- Commissions — Unified Studio Bento Grid & Contact Card -->
       <section class="section section--commissions" id="commissions" aria-labelledby="commissions-heading">
         <div class="container">
           <div class="section-header" data-gsap-reveal>
-            <span class="section-header__kicker">
-              <span class="section-header__branch" aria-hidden="true"></span>
-              <span>04 // Custom Commissions</span>
-            </span>
+            <span class="section-header__kicker">04 // Custom Commissions</span>
             <h2 class="section-header__title display-heading" id="commissions-heading">
               Bring a studio eye to your next piece.
             </h2>
@@ -815,6 +798,6 @@
 
     <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
-    <script type="module" src="assets/js/main.js?v=20261227light"></script>
+    <script type="module" src="assets/js/main.js?v=20261227real2"></script>
   </body>
 </html>

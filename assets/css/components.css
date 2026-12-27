@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Yuan Visuals — High-Energy Components
-   Magnetic buttons, dual-theme segmented controls, modals, badges, toasts.
+   Yuan Visuals — Bright Gallery Studio Components
+   Magnetic buttons, light frosted segmented controls, clean modals, badges, toasts.
    ========================================================================== */
 
 /* Magnetic Tactile Buttons */
@@ -34,7 +34,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.32) 50%, transparent 78%);
+  background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.34) 50%, transparent 78%);
   transform: translateX(-135%);
   transition: transform 600ms var(--ease-expo);
   pointer-events: none;
@@ -62,63 +62,68 @@
 .btn--primary {
   background: var(--electric);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 10px 30px -6px var(--electric-glow);
+  border-color: var(--electric);
+  box-shadow: 0 10px 28px -6px var(--electric-glow);
 }
 
 .btn--primary:hover {
   background: var(--electric-bright);
-  box-shadow: 0 14px 36px -4px rgba(37, 84, 255, 0.54);
+  border-color: var(--electric-bright);
+  box-shadow: 0 14px 34px -4px rgba(37, 84, 255, 0.42);
 }
 
 .btn--flame {
   background: var(--flame);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 10px 30px -6px var(--flame-glow);
+  border-color: var(--flame);
+  box-shadow: 0 10px 28px -6px var(--flame-glow);
 }
 
 .btn--flame:hover {
-  background: #ff5138;
-  box-shadow: 0 14px 36px -4px rgba(255, 59, 31, 0.5);
+  background: #ff5036;
+  border-color: #ff5036;
+  box-shadow: 0 14px 34px -4px rgba(255, 59, 31, 0.42);
 }
 
+/* Primary High-Contrast Ink Button (for Featured Amazon CTA on bright cards) */
 .btn--light {
-  background: #ffffff;
-  color: #06070b;
-  border-color: #ffffff;
-  box-shadow: 0 8px 26px -6px rgba(255, 255, 255, 0.28);
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 0 10px 26px -8px rgba(11, 15, 26, 0.32);
 }
 
 .btn--light:hover {
   background: var(--electric);
   border-color: var(--electric);
   color: #ffffff;
-  box-shadow: 0 12px 32px -4px var(--electric-glow);
+  box-shadow: 0 14px 32px -6px var(--electric-glow);
 }
 
 .btn--secondary {
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--dark-text);
-  border-color: var(--dark-border-strong);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink);
+  border-color: var(--border-strong);
   backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px -6px rgba(11, 15, 26, 0.1);
 }
 
 .btn--secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.42);
+  background: #ffffff;
+  border-color: var(--electric);
+  color: var(--electric);
 }
 
 .btn--ghost {
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--dark-text-soft);
-  border-color: var(--dark-border);
+  background: rgba(11, 15, 26, 0.04);
+  color: var(--ink-soft);
+  border-color: var(--border);
 }
 
 .btn--ghost:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
-  border-color: var(--dark-border-strong);
+  color: var(--ink);
+  background: rgba(11, 15, 26, 0.08);
+  border-color: var(--border-strong);
 }
 
 .btn--sm {
@@ -134,32 +139,32 @@
   gap: 8px;
   padding: 6px 13px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--dark-border-strong);
-  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.82);
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--dark-text-soft);
+  color: var(--ink-soft);
 }
 
 .badge--electric {
-  border-color: rgba(37, 84, 255, 0.48);
-  background: rgba(37, 84, 255, 0.16);
-  color: #b5c9ff;
+  border-color: rgba(37, 84, 255, 0.28);
+  background: rgba(37, 84, 255, 0.09);
+  color: var(--electric);
 }
 
 .badge--flame {
-  border-color: rgba(255, 59, 31, 0.48);
-  background: rgba(255, 59, 31, 0.16);
-  color: #ffb2a6;
+  border-color: rgba(255, 59, 31, 0.28);
+  background: rgba(255, 59, 31, 0.09);
+  color: #d92d14;
 }
 
 .badge--live {
-  border-color: rgba(34, 211, 155, 0.36);
-  background: rgba(34, 211, 155, 0.12);
-  color: #9bf5d7;
+  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(16, 185, 129, 0.1);
+  color: #047857;
 }
 
 .badge__pulse {
@@ -167,10 +172,10 @@
   height: 7px;
   border-radius: 50%;
   background-color: var(--mint);
-  box-shadow: 0 0 10px rgba(34, 211, 155, 0.8);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
 }
 
-/* Segmented Control (Dark & Editorial Light Variants) */
+/* Segmented Control (Unified Bright Frosted Glass) */
 .segmented-control {
   position: relative;
   display: inline-flex;
@@ -179,9 +184,10 @@
   gap: 4px;
   padding: 5px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--dark-border-strong);
-  background: rgba(14, 16, 24, 0.85);
-  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
   max-width: 100%;
 }
 
@@ -192,7 +198,7 @@
   z-index: 0;
   border-radius: var(--radius-pill);
   background: var(--electric);
-  box-shadow: 0 6px 20px -4px var(--electric-glow);
+  box-shadow: 0 6px 18px -4px var(--electric-glow);
   pointer-events: none;
   opacity: 0;
   will-change: left, top, width, height, opacity;
@@ -217,41 +223,16 @@
   font-family: var(--font-display);
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--dark-muted);
+  color: var(--muted);
   transition: color 180ms var(--ease-expo);
 }
 
 .segmented-control__btn:hover {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .segmented-control__btn[aria-selected="true"],
 .segmented-control__btn[aria-pressed="true"] {
-  color: #ffffff;
-}
-
-/* Light-section segmented control overrides */
-.section--light .segmented-control,
-.section--light-alt .segmented-control {
-  border-color: var(--light-border-strong);
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 6px 22px -8px rgba(9, 11, 18, 0.12);
-}
-
-.section--light .segmented-control__btn,
-.section--light-alt .segmented-control__btn {
-  color: var(--light-muted);
-}
-
-.section--light .segmented-control__btn:hover,
-.section--light-alt .segmented-control__btn:hover {
-  color: var(--light-text);
-}
-
-.section--light .segmented-control__btn[aria-selected="true"],
-.section--light .segmented-control__btn[aria-pressed="true"],
-.section--light-alt .segmented-control__btn[aria-selected="true"],
-.section--light-alt .segmented-control__btn[aria-pressed="true"] {
   color: #ffffff;
 }
 
@@ -275,15 +256,15 @@
   }
 }
 
-/* Native Dialog Modals — Smooth Zoom Enter & Fast Exit */
+/* Native Dialog Modals — Clean Gallery Light Shell */
 .studio-dialog {
   width: min(940px, calc(100vw - 32px));
   max-height: calc(100dvh - 40px);
   padding: 0;
-  border: 1px solid var(--dark-border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, #121520 0%, #090b11 100%);
-  color: var(--dark-text);
+  background: var(--surface);
+  color: var(--ink);
   box-shadow: var(--shadow-modal);
   overflow: hidden;
   opacity: 0;
@@ -298,7 +279,7 @@
 }
 
 .studio-dialog::backdrop {
-  background: rgba(4, 5, 10, 0);
+  background: rgba(11, 15, 26, 0);
   backdrop-filter: blur(0px);
   transition:
     background-color 280ms var(--ease-expo),
@@ -316,8 +297,8 @@
 }
 
 .studio-dialog.is-open::backdrop {
-  background: rgba(5, 6, 11, 0.84);
-  backdrop-filter: blur(18px);
+  background: rgba(11, 15, 26, 0.56);
+  backdrop-filter: blur(14px);
 }
 
 .studio-dialog.is-closing {
@@ -329,7 +310,7 @@
 }
 
 .studio-dialog.is-closing::backdrop {
-  background: rgba(4, 5, 10, 0);
+  background: rgba(11, 15, 26, 0);
   backdrop-filter: blur(0px);
   transition:
     background-color 200ms var(--ease-exit),
@@ -349,7 +330,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 20px 26px;
-  border-bottom: 1px solid var(--dark-border);
+  border-bottom: 1px solid var(--border);
 }
 
 .studio-dialog__kicker {
@@ -357,7 +338,7 @@
   font-size: 11.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #82a4ff;
+  color: var(--electric);
 }
 
 .studio-dialog__title {
@@ -367,12 +348,13 @@
   line-height: 1.1;
   letter-spacing: -0.03em;
   margin-top: 4px;
+  color: var(--ink);
 }
 
 .studio-dialog__subtitle {
   margin-top: 6px;
   font-size: 14px;
-  color: var(--dark-muted);
+  color: var(--muted);
 }
 
 .studio-dialog__close {
@@ -383,18 +365,20 @@
   height: 44px;
   flex-shrink: 0;
   border-radius: 50%;
-  border: 1px solid var(--dark-border-strong);
-  color: var(--dark-text);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  background: var(--canvas-bg);
   transition:
     background-color 200ms var(--ease-expo),
     border-color 200ms var(--ease-expo),
+    color 200ms var(--ease-expo),
     transform 240ms var(--ease-jelly);
 }
 
 .studio-dialog__close:hover {
   background: var(--flame);
   border-color: var(--flame);
+  color: #ffffff;
   transform: rotate(90deg);
 }
 
@@ -408,7 +392,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  scrollbar-color: rgba(11, 15, 26, 0.22) transparent;
 }
 
 .studio-dialog__body::-webkit-scrollbar {
@@ -416,7 +400,7 @@
 }
 
 .studio-dialog__body::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(11, 15, 26, 0.22);
   border-radius: 999px;
 }
 
@@ -426,7 +410,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 26px;
-  border-top: 1px solid var(--dark-border);
+  border-top: 1px solid var(--border);
   flex-shrink: 0;
 }
 
@@ -448,13 +432,12 @@
   gap: 10px;
   padding: 12px 18px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--dark-border-strong);
-  background: rgba(14, 16, 24, 0.96);
-  backdrop-filter: blur(14px);
+  border: 1px solid rgba(11, 15, 26, 0.12);
+  background: var(--ink);
   color: #ffffff;
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 16px 38px rgba(11, 15, 26, 0.24);
   opacity: 0;
   transform: translateY(12px) scale(0.95);
   transition: opacity 220ms var(--ease-expo), transform 300ms var(--ease-jelly);
@@ -468,7 +451,7 @@
 .toast__icon {
   width: 15px;
   height: 15px;
-  color: var(--mint);
+  color: #34d399;
   flex-shrink: 0;
 }
 

@@ -4,7 +4,7 @@
  * full-screen mobile navigation drawer.
  */
 
-import { createSlidingIndicator } from "./sliding-indicator.js?v=20261227g3";
+import { createSlidingIndicator } from "./sliding-indicator.js?v=20261227light";
 
 export function initNav() {
   const header = document.getElementById("site-header");

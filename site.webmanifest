@@ -4,8 +4,8 @@
   "description": "Independent AI visual art studio and After Effects motion breakdowns by Yuan.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#06070B",
-  "theme_color": "#06070B",
+  "background_color": "#F3F5FA",
+  "theme_color": "#F3F5FA",
   "icons": [
     {
       "src": "assets/img/favicon.svg",

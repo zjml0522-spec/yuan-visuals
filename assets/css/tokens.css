@@ -1,40 +1,35 @@
 /* ==========================================================================
-   Yuan Visuals — Lusion × Mat Voyce Design Tokens
-   High-voltage obsidian + editorial bone contrast, electric cobalt & hyper flame
-   accents, expressive kinetic display typography, and fluid physics easing.
+   Yuan Visuals — Unified Lusion Light Gallery Design Tokens
+   One continuous architectural bright platinum-white studio canvas (#F3F5FA),
+   crisp deep ink typography, Electric Cobalt left-rail guidance, and airy glass.
    ========================================================================== */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Core Dark Studio Palette */
-  --dark-bg: #06070b;
-  --dark-surface: #0e1018;
-  --dark-raised: #161926;
-  --dark-border: rgba(255, 255, 255, 0.11);
-  --dark-border-strong: rgba(255, 255, 255, 0.22);
-  --dark-text: #f7f7f4;
-  --dark-text-soft: #d5d8e2;
-  --dark-muted: #9399ad;
+  /* Unified Bright Gallery Canvas Palette (Zero jarring section color jumps) */
+  --canvas-bg: #f3f5fa;
+  --canvas-tint: #eaeff8;
+  --surface: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --surface-muted: #e8ecf5;
+  --border: rgba(11, 15, 26, 0.1);
+  --border-strong: rgba(11, 15, 26, 0.18);
 
-  /* Bold Editorial Light Magazine Palette (alternating high-contrast blocks) */
-  --light-bg: #f3efe6;
-  --light-bg-alt: #f7f4ed;
-  --light-surface: #ffffff;
-  --light-raised: #eae4d8;
-  --light-border: rgba(9, 11, 18, 0.13);
-  --light-border-strong: rgba(9, 11, 18, 0.28);
-  --light-text: #090b12;
-  --light-text-soft: #262b38;
-  --light-muted: #52596b;
+  /* Ink Hierarchy (WCAG AA+ Contrast) */
+  --ink: #0b0f1a;
+  --ink-soft: #2b3346;
+  --muted: #5a647a;
 
-  /* High-Energy Studio Accents */
+  /* Signature Lusion Accents */
   --electric: #2554ff;
-  --electric-bright: #4f78ff;
-  --electric-glow: rgba(37, 84, 255, 0.34);
+  --electric-bright: #3d68ff;
+  --electric-soft: rgba(37, 84, 255, 0.1);
+  --electric-glow: rgba(37, 84, 255, 0.28);
   --flame: #ff3b1f;
-  --flame-glow: rgba(255, 59, 31, 0.32);
-  --mint: #22d39b;
+  --flame-soft: rgba(255, 59, 31, 0.1);
+  --flame-glow: rgba(255, 59, 31, 0.26);
+  --mint: #10b981;
 
   /* Typography */
   --font-display: "Bricolage Grotesque", "Syne", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -43,15 +38,15 @@
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Expressive Kinetic Scale */
-  --text-hero: clamp(38px, 6.4vw, 102px);
-  --text-h2: clamp(34px, 4.6vw, 68px);
+  --text-hero: clamp(38px, 6.2vw, 98px);
+  --text-h2: clamp(34px, 4.5vw, 64px);
   --text-h3: clamp(20px, 1.8vw, 26px);
   --text-body: 16px;
 
   /* Layout & 8px Grid */
   --max-content: 1320px;
   --gutter: 32px;
-  --section-pad: clamp(76px, 8.5vw, 128px);
+  --section-pad: clamp(72px, 8vw, 120px);
   --header-h: 72px;
   --radius-sm: 10px;
   --radius-md: 16px;
@@ -64,10 +59,11 @@
   --ease-jelly: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
-  /* Elevation */
-  --shadow-dark: 0 28px 72px -18px rgba(0, 0, 0, 0.78);
-  --shadow-light: 0 24px 60px -18px rgba(9, 11, 18, 0.14);
-  --shadow-modal: 0 44px 120px rgba(0, 0, 0, 0.86);
+  /* Airy Gallery Shadows */
+  --shadow-card: 0 22px 54px -20px rgba(15, 23, 42, 0.11), 0 4px 14px -4px rgba(15, 23, 42, 0.05);
+  --shadow-hover: 0 30px 72px -18px rgba(37, 84, 255, 0.18), 0 10px 26px -8px rgba(15, 23, 42, 0.08);
+  --shadow-glass: 0 14px 36px -14px rgba(15, 23, 42, 0.14);
+  --shadow-modal: 0 40px 110px -18px rgba(11, 15, 26, 0.36);
 }
 
 @media (max-width: 768px) {

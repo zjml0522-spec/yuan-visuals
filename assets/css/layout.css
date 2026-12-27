@@ -1,5 +1,7 @@
 /* ==========================================================================
-   Yuan Visuals — Layout, Theme Blocks & Section Rhythm
+   Yuan Visuals — Unified Bright Gallery Layout & Lusion Left-Rail Spine
+   One continuous light platinum-white studio canvas (#F3F5FA) from Hero to Footer,
+   with a single flowing Electric Cobalt scroll line guiding every section out.
    ========================================================================== */
 
 main,
@@ -9,6 +11,10 @@ footer {
   z-index: 1;
 }
 
+main {
+  background-color: var(--canvas-bg);
+}
+
 .container {
   width: 100%;
   max-width: calc(var(--max-content) + var(--gutter) * 2);
@@ -16,40 +22,23 @@ footer {
   padding-inline: var(--gutter);
 }
 
+/* Balanced left breathing corridor for the continuous Lusion guide line */
+main .container {
+  padding-left: clamp(58px, 6.4vw, 98px);
+  padding-right: var(--gutter);
+}
+
 .section {
   position: relative;
   padding-block: var(--section-pad);
-  scroll-margin-top: calc(var(--header-h) + 12px);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+  background: transparent;
+  color: var(--ink);
 }
 
-.section > .container {
-  position: relative;
-  z-index: 1;
-  will-change: transform, opacity;
-  transform-origin: center top;
-}
-
-/* Bold contrasting section blocks (Obsidian Dark vs Editorial Bone Light) */
-.section--dark {
-  background-color: var(--dark-bg);
-  color: var(--dark-text);
-}
-
-.section--light {
-  background-color: var(--light-bg);
-  color: var(--light-text);
-}
-
-.section--light-alt {
-  background-color: var(--light-bg-alt);
-  color: var(--light-text);
-}
-
-/* Sliding-Deck Section Transitions (Lusion / Mat Voyce Layered Sheets) */
 .section--hero {
-  z-index: 1;
   padding-top: calc(var(--header-h) + 20px);
-  padding-bottom: 48px;
+  padding-bottom: 56px;
   min-height: min(920px, 100dvh);
   display: flex;
   flex-direction: column;
@@ -57,86 +46,120 @@ footer {
   overflow: hidden;
 }
 
-.section--deck {
-  margin-top: -32px;
-  border-radius: 34px 34px 0 0;
-  padding-top: calc(var(--section-pad) + 8px);
-  padding-bottom: calc(var(--section-pad) + 40px);
-  overflow-x: clip;
-  will-change: transform, border-radius;
+/* Continuous Lusion Left-Side Flowing Scroll Guide Line */
+.lusion-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 120px;
+  pointer-events: none;
+  z-index: 8;
+  overflow: visible;
 }
 
-.section--deck.section--light,
-.section--deck.section--light-alt {
-  box-shadow:
-    0 -26px 64px -12px rgba(6, 7, 11, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+.lusion-rail__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
-.section--deck.section--dark {
-  box-shadow:
-    0 -28px 72px -12px rgba(6, 7, 11, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+.lusion-rail__track {
+  fill: none;
+  stroke: rgba(11, 15, 26, 0.11);
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
-#transform {
-  z-index: 3;
+.lusion-rail__active {
+  fill: none;
+  stroke: url(#lusion-rail-grad);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(37, 84, 255, 0.35));
 }
 
-#products {
-  z-index: 4;
+.lusion-rail__branch {
+  fill: none;
+  stroke: rgba(11, 15, 26, 0.14);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  transition: stroke 360ms var(--ease-expo), filter 360ms var(--ease-expo);
 }
 
-#breakdowns {
-  z-index: 5;
+.lusion-rail__branch.is-lit {
+  stroke: var(--electric);
+  filter: drop-shadow(0 0 5px rgba(37, 84, 255, 0.4));
 }
 
-#commissions {
-  z-index: 6;
-  padding-bottom: var(--section-pad);
+.lusion-rail__node-ring {
+  fill: var(--canvas-bg);
+  stroke: rgba(11, 15, 26, 0.24);
+  stroke-width: 1.6;
+  transition: stroke 300ms var(--ease-expo), fill 300ms var(--ease-expo);
 }
 
-@media (max-width: 768px) {
-  .section--deck {
-    margin-top: -22px;
-    border-radius: 24px 24px 0 0;
-    padding-bottom: calc(var(--section-pad) + 28px);
-  }
+.lusion-rail__node-dot {
+  fill: rgba(11, 15, 26, 0.28);
+  transition: fill 300ms var(--ease-expo);
 }
 
+.lusion-rail__node.is-lit .lusion-rail__node-ring {
+  stroke: var(--electric);
+  fill: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(37, 84, 255, 0.4));
+}
+
+.lusion-rail__node.is-lit .lusion-rail__node-dot {
+  fill: var(--electric);
+}
+
+.lusion-rail__tip {
+  fill: var(--electric);
+  filter: drop-shadow(0 0 8px rgba(37, 84, 255, 0.65));
+}
+
+.lusion-rail__tip-halo {
+  fill: rgba(37, 84, 255, 0.18);
+}
+
+/* Unified Section Header emerging cleanly out from the left guide line */
 .section-header {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 16px 32px;
   align-items: end;
-  margin-bottom: clamp(32px, 4.2vw, 56px);
+  margin-bottom: clamp(32px, 4.2vw, 52px);
 }
 
 .section-header__kicker {
   grid-column: 1 / -1;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-}
-
-.section--dark .section-header__kicker {
-  color: #82a4ff;
-}
-
-.section--light .section-header__kicker,
-.section--light-alt .section-header__kicker {
   color: var(--electric);
+}
+
+.section-header__branch {
+  display: inline-block;
+  width: 28px;
+  height: 1.6px;
+  background: linear-gradient(90deg, var(--electric) 0%, rgba(37, 84, 255, 0.28) 100%);
+  transform-origin: left center;
+  flex-shrink: 0;
 }
 
 .section-header__title {
   grid-column: 1 / span 7;
   font-size: var(--text-h2);
   line-height: 0.98;
+  color: var(--ink);
 }
 
 .section-header__lead {
@@ -145,20 +168,11 @@ footer {
   font-size: 16px;
   line-height: 1.55;
   justify-self: end;
-}
-
-.section--dark .section-header__lead {
-  color: var(--dark-muted);
-}
-
-.section--light .section-header__lead,
-.section--light-alt .section-header__lead {
-  color: var(--light-muted);
+  color: var(--muted);
 }
 
 .section--compare .section-header {
-  max-width: 1080px;
-  margin-inline: auto;
+  max-width: 1120px;
 }
 
 @media (max-width: 960px) {
@@ -178,6 +192,21 @@ footer {
   .section--hero {
     min-height: auto;
     padding-top: calc(var(--header-h) + 20px);
-    padding-bottom: 40px;
+    padding-bottom: 44px;
+  }
+}
+
+@media (max-width: 768px) {
+  main .container {
+    padding-left: 34px;
+    padding-right: 18px;
+  }
+
+  .lusion-rail {
+    width: 44px;
+  }
+
+  .section-header__branch {
+    width: 16px;
   }
 }

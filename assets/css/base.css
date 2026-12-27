@@ -1,5 +1,6 @@
 /* ==========================================================================
-   Yuan Visuals — Base, Lenis Reset, Kinetic Typography & Custom Cursor
+   Yuan Visuals — Base, Lenis Reset, Kinetic Typography & Contextual Cursor
+   Unified Light Gallery Studio Theme (Lusion Aesthetic)
    ========================================================================== */
 
 *,
@@ -9,8 +10,8 @@
 }
 
 html {
-  background-color: var(--dark-bg);
-  color: var(--dark-text);
+  background-color: var(--canvas-bg);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
@@ -33,8 +34,8 @@ html.lenis body {
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: var(--dark-bg);
-  color: var(--dark-text);
+  background-color: var(--canvas-bg);
+  color: var(--ink);
   font-size: var(--text-body);
   line-height: 1.55;
   overflow-x: clip;
@@ -111,7 +112,7 @@ blockquote {
 }
 
 :focus-visible {
-  outline: 2px solid var(--electric-bright);
+  outline: 2px solid var(--electric);
   outline-offset: 3px;
 }
 
@@ -132,12 +133,13 @@ blockquote {
   border: 0;
 }
 
-/* Expressive Display Headings & Mat Voyce Kinetic Jelly Hover Words */
+/* Expressive Display Headings & Kinetic Jelly Hover Words */
 .display-heading {
   font-family: var(--font-display);
   font-weight: 800;
   letter-spacing: -0.042em;
   line-height: 0.96;
+  color: var(--ink);
   text-wrap: balance;
 }
 
@@ -156,11 +158,11 @@ blockquote {
 }
 
 .kinetic-word:hover {
-  transform: scaleX(1.09) scaleY(0.91) skewX(-5deg) translateY(-2px);
+  transform: scaleX(1.08) scaleY(0.92) skewX(-4deg) translateY(-2px);
 }
 
 .kinetic-word--electric {
-  color: #7da0ff;
+  color: var(--electric);
 }
 
 .kinetic-word--flame {
@@ -174,13 +176,13 @@ blockquote {
   letter-spacing: 0.02em;
 }
 
-/* Preloader Curtain */
+/* Bright Architectural Preloader Curtain */
 .preloader {
   position: fixed;
   inset: 0;
   z-index: 500;
-  background-color: var(--dark-bg);
-  color: var(--dark-text);
+  background-color: var(--canvas-bg);
+  color: var(--ink);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -202,7 +204,7 @@ blockquote {
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--dark-muted);
+  color: var(--muted);
 }
 
 .preloader__center {
@@ -219,13 +221,13 @@ blockquote {
   line-height: 0.86;
   letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .preloader__bar {
   width: 100%;
   height: 3px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(11, 15, 26, 0.1);
   border-radius: var(--radius-pill);
   overflow: hidden;
 }
@@ -233,7 +235,7 @@ blockquote {
 .preloader__fill {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--electric) 0%, #8aa9ff 55%, var(--flame) 100%);
+  background: linear-gradient(90deg, var(--electric) 0%, #5b82ff 60%, var(--flame) 100%);
   transform: scaleX(0);
   transform-origin: left center;
 }
@@ -243,7 +245,7 @@ blockquote {
   align-items: center;
   justify-content: space-between;
   font-size: 13px;
-  color: var(--dark-muted);
+  color: var(--muted);
 }
 
 /* Contextual Studio Cursor Badge (Desktop Fine Pointer Only — DRAG & VIEW zones only) */
@@ -301,7 +303,7 @@ blockquote {
   width: 76px;
   height: 76px;
   background: var(--electric);
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.45);
   box-shadow: 0 12px 34px var(--electric-glow);
   transform: translate(-50%, -50%) scale(1);
 }
@@ -310,7 +312,7 @@ blockquote {
   width: 76px;
   height: 76px;
   background: var(--flame);
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: rgba(255, 255, 255, 0.45);
   box-shadow: 0 12px 34px var(--flame-glow);
   transform: translate(-50%, -50%) scale(1);
 }

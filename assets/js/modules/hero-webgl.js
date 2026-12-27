@@ -1,14 +1,13 @@
 /**
- * High-Precision Single-Body Optical Liquid Glass Hero Stage (Analytic SDF GLSL).
+ * High-Precision Bright-Gallery Single-Body Optical Liquid Glass Hero (Analytic SDF GLSL).
  *
- * Designed strictly for zero clipping ("no interpenetration") and authentic laminar fluid motion:
- * - ONE single continuous, cohesive zero-gravity liquid crystal body (3 deeply fused,
- *   non-crossing harmonic lobes + gentle low-frequency laminar surface-tension waves).
- *   Zero intersecting rings, zero orbiting separate balls, zero rigid spinning.
- * - True physical 2-surface optical raymarching: traces the ray cleanly from front entry
- *   through the glass interior to the real back exit surface (exact Beer-Lambert thickness,
- *   zero medial-axis pinch seams, subtle Leica-grade 3-channel RGB dispersion).
- * - Sub-pixel cone-traced silhouette anti-aliasing for mirror-smooth edges on desktop & mobile.
+ * Calibrated specifically for a luminous Lusion platinum-white gallery canvas (#F3F5FA):
+ * - ONE continuous, zero-clipping laminar zero-gravity liquid crystal drop.
+ * - Real studio bright-field glass photography lighting: luminous white cyclorama +
+ *   architectural charcoal negative-fill flags + Cobalt refraction contours + crisp
+ *   specular softboxes + delicate Cauchy RGB chromatic dispersion.
+ * - Seamless edge blend into #F3F5FA (zero visible box border with page below).
+ * - Sub-pixel cone-traced silhouette AA (zero jagged gear edges).
  */
 
 import * as THREE from "three";
@@ -21,7 +20,7 @@ const VERTEX_SHADER = /* glsl */ `
   }
 `;
 
-function createLiquidGlassFragmentShader(maxOuterSteps = 44, maxInnerSteps = 16) {
+function createLiquidGlassFragmentShader(maxOuterSteps = 44, maxInnerSteps = 18) {
   return /* glsl */ `
     precision highp float;
 
@@ -38,7 +37,7 @@ function createLiquidGlassFragmentShader(maxOuterSteps = 44, maxInnerSteps = 16)
       return mat2(c, -s, s, c);
     }
 
-    // C2-smooth cubic polynomial smooth-minimum (seamless liquid surface tension)
+    // C2-smooth cubic polynomial smooth-minimum (seamless surface tension)
     float smin(float a, float b, float k) {
       float h = max(k - abs(a - b), 0.0) / k;
       return min(a, b) - h * h * h * k * (1.0 / 6.0);
@@ -51,59 +50,50 @@ function createLiquidGlassFragmentShader(maxOuterSteps = 44, maxInnerSteps = 16)
     }
 
     // -------------------------------------------------------------------------
-    // ONE Single Unified Zero-Gravity Liquid Glass Mass (Zero Crossing Parts!)
-    // Three softly breathing lobes kept in distinct spatial quadrants with deep
-    // viscous cohesion (k = 0.85) + slow laminar surface-tension undulations.
+    // ONE Unified Zero-Gravity Liquid Glass Drop (Zero Crossing/Clipping Parts!)
     // -------------------------------------------------------------------------
     float mapLiquidGlass(vec3 p) {
-      float t = uTime * 0.36;
+      float t = uTime * 0.34;
       vec2 m = uMouse * (1.0 - uIsMobile * 0.72);
 
-      // Gentle buoyant sway (never a rigid mechanical spin)
       vec3 q = p;
-      q.xz *= rot2(sin(t * 0.42) * 0.24 + m.x * 0.34);
-      q.yz *= rot2(cos(t * 0.36) * 0.16 - m.y * 0.26 + uScroll * 0.32);
-      q.y -= sin(t * 0.52) * 0.06;
+      q.xz *= rot2(sin(t * 0.40) * 0.24 + m.x * 0.32);
+      q.yz *= rot2(cos(t * 0.34) * 0.15 - m.y * 0.24 + uScroll * 0.30);
+      q.y -= sin(t * 0.50) * 0.06;
 
-      // Subtle elongated sculptural proportion (graceful diagonal fluid mass)
       vec3 s = q;
       s.xy *= rot2(-0.28);
 
-      // Lobe A: Primary upper-left / core liquid body (gently breathing)
       vec3 pA = vec3(
-        -0.36 + sin(t * 0.62) * 0.12 + m.x * 0.09,
-         0.28 + cos(t * 0.54) * 0.10 + m.y * 0.08,
-         0.06 + sin(t * 0.46) * 0.08
+        -0.36 + sin(t * 0.60) * 0.12 + m.x * 0.09,
+         0.26 + cos(t * 0.52) * 0.10 + m.y * 0.08,
+         0.06 + sin(t * 0.44) * 0.08
       );
-      float dA = length((s - pA) * vec3(0.92, 1.02, 1.08)) - (0.76 + 0.045 * sin(t * 0.78));
+      float dA = length((s - pA) * vec3(0.92, 1.02, 1.08)) - (0.76 + 0.042 * sin(t * 0.76));
 
-      // Lobe B: Lower-right graceful liquid tail (always stays lower-right — never crosses A!)
       vec3 pB = vec3(
-         0.48 + cos(t * 0.58) * 0.11 - m.x * 0.06,
-        -0.34 + sin(t * 0.66) * 0.11 + m.y * 0.07,
-        -0.06 + cos(t * 0.50) * 0.08
+         0.48 + cos(t * 0.56) * 0.11 - m.x * 0.06,
+        -0.34 + sin(t * 0.64) * 0.11 + m.y * 0.07,
+        -0.06 + cos(t * 0.48) * 0.08
       );
-      float dB = length((s - pB) * vec3(0.96, 0.94, 1.12)) - (0.66 + 0.04 * cos(t * 0.72 + 1.1));
+      float dB = length((s - pB) * vec3(0.96, 0.94, 1.12)) - (0.66 + 0.038 * cos(t * 0.70 + 1.1));
 
-      // Lobe C: Upper-right crest balancing the silhouette (always upper-right — never crosses A or B!)
       vec3 pC = vec3(
-         0.44 + sin(t * 0.52 + 1.8) * 0.10 + m.x * 0.12,
-         0.38 + cos(t * 0.60 + 0.9) * 0.10 - m.y * 0.06,
-         0.16 + sin(t * 0.44 + 2.2) * 0.07
+         0.44 + sin(t * 0.50 + 1.8) * 0.10 + m.x * 0.12,
+         0.38 + cos(t * 0.58 + 0.9) * 0.10 - m.y * 0.06,
+         0.16 + sin(t * 0.42 + 2.2) * 0.07
       );
-      float dC = length((s - pC) * vec3(1.04, 0.98, 1.06)) - (0.52 + 0.035 * sin(t * 0.84 + 2.3));
+      float dC = length((s - pC) * vec3(1.04, 0.98, 1.06)) - (0.52 + 0.034 * sin(t * 0.82 + 2.3));
 
-      // Deep velvety liquid-tension fusion -> ONE unbroken organic crystal volume
-      float d = smin(dA, dB, 0.82);
-      d = smin(d, dC, 0.76);
+      float d = smin(dA, dB, 0.84);
+      d = smin(d, dC, 0.78);
 
-      // Slow, low-frequency laminar capillary waves gliding smoothly across the surface
-      float w1 = sin(s.x * 1.85 - t * 1.05 + cos(s.y * 1.45 + t * 0.65));
-      float w2 = cos(s.y * 1.65 + t * 0.85 - sin(s.z * 1.55 - t * 0.70));
-      float laminarRipple = (w1 * 0.55 + w2 * 0.45) * 0.048;
+      // Slow laminar surface-tension waves
+      float w1 = sin(s.x * 1.80 - t * 1.02 + cos(s.y * 1.40 + t * 0.62));
+      float w2 = cos(s.y * 1.60 + t * 0.82 - sin(s.z * 1.50 - t * 0.68));
+      float ripple = (w1 * 0.55 + w2 * 0.45) * 0.044;
 
-      // Lipschitz-safe distance scaling so raymarching never overshoots curves
-      return (d + laminarRipple) * 0.78;
+      return (d + ripple) * 0.78;
     }
 
     vec3 calcNormal(vec3 p) {
@@ -118,60 +108,60 @@ function createLiquidGlassFragmentShader(maxOuterSteps = 44, maxInnerSteps = 16)
     }
 
     // -------------------------------------------------------------------------
-    // High-Precision Darkroom Studio Lighting Environment (Linear Space)
-    // Restrained architectural softboxes -> clean museum-grade crystal optics
+    // Bright-Field Optical Glass Studio Environment (White Cyclorama + Negative Fill)
+    // Authentic studio glass photography: bright skylight + dark architectural flags
+    // + Electric Cobalt optical accent strips so clear glass sculpts crisply on white!
     // -------------------------------------------------------------------------
-    vec3 sampleStudioEnv(vec3 rd) {
+    vec3 sampleBrightStudioEnv(vec3 rd) {
       vec3 dir = normalize(rd);
 
-      // Pitch-dark obsidian darkroom base
+      // Bright platinum-white studio cyclorama base
       vec3 env = mix(
-        vec3(0.0014, 0.0018, 0.0032),
-        vec3(0.0060, 0.0095, 0.0200),
-        smoothstep(-0.6, 0.9, dir.y)
+        vec3(0.84, 0.87, 0.95),
+        vec3(0.98, 0.99, 1.00),
+        smoothstep(-0.6, 0.75, dir.y)
       );
 
-      // 1. Primary soft overhead architectural diffuser (sweeping curved glass highlight)
+      // Architectural negative-fill dark glass flags (gives crystal liquid glass real optical contour!)
+      float leftFlag =
+        smoothstep(-0.22, -0.78, dir.x) *
+        smoothstep(0.72, 0.08, abs(dir.y + 0.05));
+      env = mix(env, vec3(0.11, 0.16, 0.30), leftFlag * 0.82);
+
+      float rightLowerFlag =
+        smoothstep(0.28, 0.86, dir.x) *
+        smoothstep(-0.02, -0.68, dir.y);
+      env = mix(env, vec3(0.14, 0.21, 0.42), rightLowerFlag * 0.74);
+
+      // Crisp Lusion Electric Cobalt architectural ribbon refracted inside the glass
+      float cobaltBand = exp(-pow((dir.y + 0.12 - dir.x * 0.36) * 6.5, 2.0));
+      env = mix(env, vec3(0.20, 0.42, 0.98), cobaltBand * 0.62);
+
+      // Delicate warm champagne-amber studio bounce strip (adds luxury jewel warmth)
+      float warmStrip = exp(-pow((dir.y + 0.38 + dir.x * 0.28) * 8.5, 2.0));
+      env = mix(env, vec3(0.98, 0.78, 0.66), warmStrip * 0.44);
+
+      // Crisp pure-white overhead architectural skylight softboxes
       float topBox =
-        smoothstep(0.56, 0.88, dir.y) *
-        smoothstep(0.65, 0.16, abs(dir.x - 0.10)) *
-        smoothstep(0.72, 0.18, abs(dir.z + 0.14));
-      env += vec3(3.6, 3.8, 4.2) * pow(topBox, 1.35);
+        smoothstep(0.55, 0.90, dir.y) *
+        smoothstep(0.68, 0.14, abs(dir.x - 0.12));
+      env += vec3(0.75, 0.78, 0.84) * pow(topBox, 1.4);
 
-      // 2. Long graceful angled key light ribbon (right-top)
-      float keyDot = dot(dir, normalize(vec3(0.72, 0.54, 0.44)));
-      env += vec3(3.9, 4.2, 4.8) * smoothstep(0.90, 0.992, keyDot);
-      env += vec3(0.24, 0.44, 0.88) * pow(max(keyDot, 0.0), 10.0) * 0.68;
-
-      // 3. Soft continuous architectural light horizon refracted smoothly through the glass
-      float waveY = dir.y + 0.06 - dir.x * 0.28;
-      float horizonRibbon = exp(-pow(waveY * 7.2, 2.0));
-      env += mix(vec3(0.20, 0.40, 0.85), vec3(0.72, 0.82, 0.98), smoothstep(-0.5, 0.6, dir.x))
-           * horizonRibbon * 0.95;
-
-      // 4. Delicate cool slate-sapphire rim light on left
-      float leftRim = smoothstep(0.62, 0.985, dot(dir, normalize(vec3(-0.82, 0.34, 0.46))));
-      env += vec3(0.45, 0.86, 1.85) * pow(leftRim, 1.8) * 1.15;
-
-      // 5. Subtle warm champagne bounce from lower-right floor (gives organic warmth, zero neon)
-      float warmFloor = smoothstep(0.42, 0.96, dot(dir, normalize(vec3(0.52, -0.68, 0.52))));
-      env += vec3(0.88, 0.56, 0.34) * pow(warmFloor, 2.2) * 0.62;
+      float keySpec = smoothstep(0.88, 0.99, dot(dir, normalize(vec3(0.68, 0.58, 0.45))));
+      env += vec3(0.95, 0.97, 1.00) * keySpec;
 
       return env;
     }
 
-    // True Linear-Space Obsidian Studio Backdrop
-    vec3 sampleBackdrop(vec2 uv, vec3 rd) {
-      vec3 base = vec3(0.0018, 0.0020, 0.0032);
-      float dCool = length((uv - vec2(0.56, 0.44)) * vec2(1.30, 1.12));
-      float dWarm = length((uv - vec2(0.24, 0.74)) * vec2(1.42, 1.25));
-      base += vec3(0.0055, 0.0102, 0.0230) * exp(-dCool * dCool * 2.5);
-      base += vec3(0.0075, 0.0038, 0.0018) * exp(-dWarm * dWarm * 3.0);
-      base += vec3(0.0010, 0.0016, 0.0030) * smoothstep(-0.4, 0.85, rd.y);
+    // Seamless bright gallery backdrop matching CSS #F3F5FA (0.953, 0.961, 0.980)
+    vec3 sampleBackdrop(vec2 uv) {
+      vec3 base = vec3(0.953, 0.961, 0.980);
+      // Whisper-subtle atmospheric daylight aura behind the crystal glass
+      float dCool = length((uv - vec2(0.56, 0.46)) * vec2(1.35, 1.15));
+      base -= vec3(0.032, 0.022, 0.004) * exp(-dCool * dCool * 2.8);
       return base;
     }
 
-    // Continuous smooth exit refraction (gentle smooth blend into reflection near critical angle)
     vec3 smoothRefract(vec3 I, vec3 N, float eta) {
       float cosi = clamp(dot(-I, N), -1.0, 1.0);
       float k = 1.0 - eta * eta * (1.0 - cosi * cosi);
@@ -181,28 +171,25 @@ function createLiquidGlassFragmentShader(maxOuterSteps = 44, maxInnerSteps = 16)
       return normalize(mix(refl, refr, smoothstep(0.0, 0.22, k)));
     }
 
-    // True 2-Surface Physical Optical Liquid Glass Shading
-    // Traces cleanly from front hit through the interior to the real back exit surface!
+    // Bright-Field Optical Crystal Liquid Glass Shading (2-Surface Refraction + RGB Dispersion)
     vec3 shadeLiquidGlass(vec3 pos1, vec3 rd, vec3 N1, vec2 uv) {
       vec3 V = -rd;
       float NoV = clamp(dot(N1, V), 0.0, 1.0);
 
-      // Authentic clear dielectric crystal Fresnel (F0 = 0.04)
-      float fresnel = 0.04 + 0.96 * pow(1.0 - NoV, 4.4);
+      // Clear optical borosilicate crystal Fresnel
+      float fresnel = 0.05 + 0.95 * pow(1.0 - NoV, 3.8);
 
-      // Front surface reflection (razor-clean studio softboxes)
+      // Crisp specular reflection of the white studio + negative-fill ribbons
       vec3 R1 = reflect(rd, N1);
-      vec3 reflCol = sampleStudioEnv(R1);
+      vec3 reflCol = sampleBrightStudioEnv(R1);
 
-      // Enter glass (air -> borosilicate crystal, IOR ~ 1.48; entering denser medium NEVER has TIR!)
+      // True 2-surface internal raymarch through the single liquid drop
       vec3 refrIn = normalize(refract(rd, N1, 1.0 / 1.48));
-
-      // March cleanly through the single continuous liquid interior to find real exit point pos2
       float tIn = 0.08;
       vec3 pos2 = pos1 + refrIn * 0.65;
       for (int i = 0; i < ${maxInnerSteps}; i++) {
         vec3 pInside = pos1 + refrIn * tIn;
-        float dInside = -mapLiquidGlass(pInside); // positive inside glass
+        float dInside = -mapLiquidGlass(pInside);
         if (dInside < 0.008 || tIn > 3.4) {
           pos2 = pInside;
           break;
@@ -212,74 +199,59 @@ function createLiquidGlassFragmentShader(maxOuterSteps = 44, maxInnerSteps = 16)
       }
 
       float thickness = clamp(tIn, 0.12, 2.4);
-      // Smoothly blend exit normal at extreme grazing tangents so rim dispersion stays 100% continuous
       float exitTrust = smoothstep(0.10, 0.45, NoV);
       vec3 N2 = normalize(mix(-N1, -calcNormal(pos2), exitTrust));
 
-      // Refined, subtle Leica-lens Cauchy RGB dispersion (clean crystal spectrum, not garish stripes!)
-      vec3 outR = smoothRefract(refrIn, N2, 1.45);
+      // Delicate Leica-lens RGB Cauchy chromatic dispersion (R/G/B distinct IORs)
+      vec3 outR = smoothRefract(refrIn, N2, 1.44);
       vec3 outG = smoothRefract(refrIn, N2, 1.48);
-      vec3 outB = smoothRefract(refrIn, N2, 1.52);
+      vec3 outB = smoothRefract(refrIn, N2, 1.53);
 
-      // Smoothly blend single-bounce & exit refraction for ultra-liquid continuity
-      vec3 envRefr = vec3(
-        sampleStudioEnv(outR).r,
-        sampleStudioEnv(outG).g,
-        sampleStudioEnv(outB).b
+      vec3 refrCol = vec3(
+        sampleBrightStudioEnv(outR).r,
+        sampleBrightStudioEnv(outG).g,
+        sampleBrightStudioEnv(outB).b
       );
 
-      // Refracted obsidian backdrop behind the crystal volume (true optical lens distortion!)
-      vec3 bgRefr = sampleBackdrop(uv + (outG.xy - rd.xy) * 0.24, outG);
-      vec3 refrCol = bgRefr + envRefr * 0.72;
+      // Subtle cool crystal-quartz Beer-Lambert absorption in thicker core
+      vec3 crystalTint = exp(-vec3(0.08, 0.045, 0.012) * thickness * 0.72);
+      refrCol *= crystalTint;
 
-      // Pure crystal Beer-Lambert depth absorption (clear bright edges, deep liquid ink-crystal core)
-      vec3 transmittance = exp(-vec3(0.26, 0.16, 0.09) * thickness * 0.65);
-      refrCol *= transmittance;
+      // Crisp gallery specular pinlights
+      vec3 H1 = normalize(normalize(vec3(0.55, 0.76, 0.58)) + V);
+      vec3 H2 = normalize(normalize(vec3(-0.72, 0.44, 0.54)) + V);
+      float spec1 = pow(max(dot(N1, H1), 0.0), 180.0);
+      float spec2 = pow(max(dot(N1, H2), 0.0), 90.0);
 
-      // Soft internal caustic concentration
-      float internalGlow = pow(1.0 - NoV, 2.6) * smoothstep(0.2, 1.4, thickness);
-      refrCol += vec3(0.18, 0.30, 0.56) * internalGlow * 0.42;
+      vec3 glass = mix(refrCol, reflCol, clamp(fresnel * 0.88 + 0.05, 0.05, 0.94));
+      glass += vec3(1.0, 1.0, 1.0) * spec1 * 0.85;
+      glass += vec3(0.86, 0.92, 1.0) * spec2 * 0.35;
 
-      // Crisp studio specular pinlights
-      vec3 H1 = normalize(normalize(vec3(0.56, 0.74, 0.60)) + V);
-      vec3 H2 = normalize(normalize(vec3(-0.74, 0.40, 0.54)) + V);
-      float spec1 = pow(max(dot(N1, H1), 0.0), 220.0);
-      float spec2 = pow(max(dot(N1, H2), 0.0), 110.0);
+      // Whisper-crisp optical rim outline separating clear glass cleanly against #F3F5FA
+      float edgeBand = pow(1.0 - NoV, 4.5);
+      glass = mix(glass, vec3(0.42, 0.56, 0.88), edgeBand * 0.22);
 
-      vec3 glass = mix(refrCol, reflCol, clamp(fresnel * 0.92 + 0.03, 0.03, 0.95));
-      glass += vec3(2.2, 2.35, 2.6) * spec1;
-      glass += vec3(0.65, 0.95, 1.55) * spec2 * 0.75;
-
-      // Fine luminous quartz grazing rim separating the liquid glass from the darkroom
-      float rim = pow(1.0 - NoV, 5.2);
-      glass += vec3(0.45, 0.64, 0.96) * rim * 0.58;
-
-      return glass;
-    }
-
-    vec3 acesToneMap(vec3 x) {
-      const float a = 2.51;
-      const float b = 0.03;
-      const float c = 2.43;
-      const float d = 0.59;
-      const float e = 0.14;
-      return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+      return clamp(glass, 0.0, 1.0);
     }
 
     vec3 renderRay(vec2 fragCoord) {
       vec2 uv = fragCoord / uResolution;
       vec2 p = (fragCoord - 0.5 * uResolution) / uResolution.y;
 
-      vec2 centerShift = uIsMobile > 0.5 ? vec2(0.0, 0.07) : vec2(0.10, 0.01);
+      vec2 centerShift = uIsMobile > 0.5 ? vec2(0.0, 0.08) : vec2(0.12, 0.01);
       p -= centerShift;
 
-      float camZ = uIsMobile > 0.5 ? 5.10 : 4.25;
+      float camZ = uIsMobile > 0.5 ? 5.15 : 4.28;
       vec3 ro = vec3(uMouse.x * 0.12, uMouse.y * 0.09 - uScroll * 0.36, camZ);
       vec3 rd = normalize(vec3(p, -1.65));
 
-      vec3 bg = sampleBackdrop(uv, rd);
+      vec3 bg = sampleBackdrop(uv);
 
-      // Fast analytic bounding-sphere skip (r = 1.85)
+      // Soft ambient floating floor shadow cast subtly on the gallery backdrop below the drop
+      vec2 shadowP = (p - vec2(0.04, -0.58)) * vec2(1.15, 2.5);
+      float dropShadow = exp(-dot(shadowP, shadowP) * 2.8) * 0.065;
+      bg -= vec3(0.07, 0.09, 0.14) * dropShadow;
+
       float bProj = dot(-ro, rd);
       float hSq = dot(ro, ro) - bProj * bProj;
       if (hSq > 1.85 * 1.85) {
@@ -289,7 +261,6 @@ function createLiquidGlassFragmentShader(maxOuterSteps = 44, maxInnerSteps = 16)
       float tMin = max(0.2, bProj - sqrt(max(0.0, 1.85 * 1.85 - hSq)));
       float tMax = bProj + sqrt(max(0.0, 1.85 * 1.85 - hSq));
 
-      // Cone-traced analytic sub-pixel edge anti-aliasing (zero gear/jagged edges!)
       float pixelAngle = 1.9 / uResolution.y;
       float t = tMin;
       float minEdgeRatio = 10.0;
@@ -335,17 +306,11 @@ function createLiquidGlassFragmentShader(maxOuterSteps = 44, maxInnerSteps = 16)
     }
 
     void main() {
-      vec2 uv = vUv;
       vec3 col = renderRay(gl_FragCoord.xy);
 
-      col = acesToneMap(col);
-      col = pow(col, vec3(1.0 / 2.2));
-
-      float vig = smoothstep(1.48, 0.22, length((uv - 0.5) * vec2(1.20, 1.04)));
-      col *= mix(0.68, 1.0, vig);
-
+      // Subtle photographic micro-grain preventing banding across bright studio tones
       float grain = hash21(gl_FragCoord.xy + fract(uTime * 17.3) * 97.0) - 0.5;
-      col += grain * 0.014;
+      col += grain * 0.009;
 
       gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
     }

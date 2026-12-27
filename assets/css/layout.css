@@ -22,6 +22,13 @@ footer {
   scroll-margin-top: calc(var(--header-h) + 12px);
 }
 
+.section > .container {
+  position: relative;
+  z-index: 1;
+  will-change: transform, opacity;
+  transform-origin: center top;
+}
+
 /* Bold contrasting section blocks (Obsidian Dark vs Editorial Bone Light) */
 .section--dark {
   background-color: var(--dark-bg);
@@ -38,7 +45,9 @@ footer {
   color: var(--light-text);
 }
 
+/* Sliding-Deck Section Transitions (Lusion / Mat Voyce Layered Sheets) */
 .section--hero {
+  z-index: 1;
   padding-top: calc(var(--header-h) + 20px);
   padding-bottom: 48px;
   min-height: min(920px, 100dvh);
@@ -46,6 +55,53 @@ footer {
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
+}
+
+.section--deck {
+  margin-top: -32px;
+  border-radius: 34px 34px 0 0;
+  padding-top: calc(var(--section-pad) + 8px);
+  padding-bottom: calc(var(--section-pad) + 40px);
+  overflow-x: clip;
+  will-change: transform, border-radius;
+}
+
+.section--deck.section--light,
+.section--deck.section--light-alt {
+  box-shadow:
+    0 -26px 64px -12px rgba(6, 7, 11, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.section--deck.section--dark {
+  box-shadow:
+    0 -28px 72px -12px rgba(6, 7, 11, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+#transform {
+  z-index: 3;
+}
+
+#products {
+  z-index: 4;
+}
+
+#breakdowns {
+  z-index: 5;
+}
+
+#commissions {
+  z-index: 6;
+  padding-bottom: var(--section-pad);
+}
+
+@media (max-width: 768px) {
+  .section--deck {
+    margin-top: -22px;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: calc(var(--section-pad) + 28px);
+  }
 }
 
 .section-header {

@@ -4,16 +4,16 @@
  * Custom Magnetic Cursor, Compare Slider, 3D KDP Book, and Gallery Lightbox.
  */
 
-import siteConfig from "../../site-config.js?v=20261227g";
-import { initNav } from "./modules/nav.js?v=20261227g";
-import { initCompareSlider } from "./modules/compare-slider.js?v=20261227g";
-import { initProducts } from "./modules/products.js?v=20261227g";
-import { initGallery } from "./modules/gallery.js?v=20261227g";
-import { copyWithFeedback } from "./modules/clipboard.js?v=20261227g";
-import { createSlidingIndicator } from "./modules/sliding-indicator.js?v=20261227g";
-import { initHeroWebGL } from "./modules/hero-webgl.js?v=20261227g";
-import { initMagneticCursor } from "./modules/cursor.js?v=20261227g";
-import { initPreloader, initLenisAndScrollMotion } from "./modules/motion-choreography.js?v=20261227g";
+import siteConfig from "../../site-config.js?v=20261227g3";
+import { initNav } from "./modules/nav.js?v=20261227g3";
+import { initCompareSlider } from "./modules/compare-slider.js?v=20261227g3";
+import { initProducts } from "./modules/products.js?v=20261227g3";
+import { initGallery } from "./modules/gallery.js?v=20261227g3";
+import { copyWithFeedback } from "./modules/clipboard.js?v=20261227g3";
+import { createSlidingIndicator } from "./modules/sliding-indicator.js?v=20261227g3";
+import { initHeroWebGL } from "./modules/hero-webgl.js?v=20261227g3";
+import { initMagneticCursor } from "./modules/cursor.js?v=20261227g3";
+import { initPreloader, initLenisAndScrollMotion } from "./modules/motion-choreography.js?v=20261227g3";
 
 const SOCIAL_LABELS = {
   x: "Follow @Yuan_Visuals on X",
@@ -75,6 +75,7 @@ function initHeroReel(plates = []) {
 
   function selectPlate(index, shouldFocus, instant = false) {
     if (index === activeIndex && !instant) return;
+    const dir = index >= activeIndex ? "next" : "prev";
     activeIndex = index;
     const plate = plates[index];
 
@@ -95,11 +96,17 @@ function initHeroReel(plates = []) {
       }
       imgEl.src = plate.image;
       imgEl.alt = plate.alt || plate.caption;
-      imgEl.classList.remove("is-swapping");
+      imgEl.classList.remove(
+        "is-swapping-next",
+        "is-swapping-prev",
+        "is-entering-next",
+        "is-entering-prev"
+      );
       return;
     }
 
-    imgEl.classList.add("is-swapping");
+    imgEl.classList.remove("is-swapping-next", "is-swapping-prev", "is-entering-next", "is-entering-prev");
+    imgEl.classList.add(dir === "next" ? "is-swapping-next" : "is-swapping-prev");
     if (titleEl) titleEl.style.opacity = "0";
     window.setTimeout(() => {
       let revealed = false;
@@ -110,7 +117,12 @@ function initHeroReel(plates = []) {
           titleEl.textContent = plate.caption || "";
           titleEl.style.opacity = "1";
         }
-        requestAnimationFrame(() => imgEl.classList.remove("is-swapping"));
+        imgEl.classList.remove("is-swapping-next", "is-swapping-prev");
+        imgEl.classList.add(dir === "next" ? "is-entering-next" : "is-entering-prev");
+        void imgEl.offsetWidth;
+        requestAnimationFrame(() => {
+          imgEl.classList.remove("is-entering-next", "is-entering-prev");
+        });
       };
       imgEl.onload = reveal;
       imgEl.src = plate.image;

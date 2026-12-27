@@ -126,7 +126,7 @@ export function initLenisAndScrollMotion(webglApi) {
     });
     gsap.ticker.lagSmoothing(0);
 
-    // Smooth anchor link navigation via Lenis
+    // Smooth anchor link navigation via Lenis with tactile expo glide
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener("click", (event) => {
         const href = anchor.getAttribute("href");
@@ -134,7 +134,11 @@ export function initLenisAndScrollMotion(webglApi) {
         const target = document.querySelector(href);
         if (!target) return;
         event.preventDefault();
-        lenis.scrollTo(target, { offset: href === "#top" ? 0 : -64, duration: 1.05 });
+        lenis.scrollTo(target, {
+          offset: href === "#top" ? 0 : -24,
+          duration: 1.15,
+          easing: (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+        });
       });
     });
   }
@@ -202,21 +206,94 @@ export function initLenisAndScrollMotion(webglApi) {
     });
   }
 
-  // 5. Choreographed Section Entrances via ScrollTrigger
+  // 5. Lusion / Mat Voyce Scrubbed Sliding-Deck Topic Transitions
+  // Incoming section glides smoothly up & opens while outgoing topic softly recedes with depth
   if (!prefersReduced) {
+    const deckSections = Array.from(document.querySelectorAll(".section--deck"));
+    deckSections.forEach((deck) => {
+      const inner = deck.querySelector(":scope > .container");
+      if (inner) {
+        gsap.fromTo(
+          inner,
+          { y: 52 },
+          {
+            y: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: deck,
+              start: "top bottom",
+              end: "top 26%",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
+
+      // Gently flatten top deck corner radius as section settles into full view
+      if (window.innerWidth > 768) {
+        gsap.fromTo(
+          deck,
+          { borderTopLeftRadius: 52, borderTopRightRadius: 52 },
+          {
+            borderTopLeftRadius: 24,
+            borderTopRightRadius: 24,
+            ease: "none",
+            scrollTrigger: {
+              trigger: deck,
+              start: "top bottom",
+              end: "top 18%",
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+    });
+
+    // Subtle outgoing parallax recede as each subsequent topic deck slides over the previous one
+    const topicPairs = [
+      ["#hero-section .hero-inner", "#transform"],
+      ["#transform > .container", "#products"],
+      ["#products > .container", "#breakdowns"],
+      ["#breakdowns > .container", "#commissions"],
+    ];
+
+    topicPairs.forEach(([prevSel, nextSel]) => {
+      const prevEl = document.querySelector(prevSel);
+      const nextEl = document.querySelector(nextSel);
+      if (!prevEl || !nextEl) return;
+
+      gsap.fromTo(
+        prevEl,
+        { scale: 1, opacity: 1, y: 0 },
+        {
+          scale: 0.965,
+          opacity: 0.58,
+          y: 36,
+          ease: "none",
+          scrollTrigger: {
+            trigger: nextEl,
+            start: "top bottom",
+            end: "top 14%",
+            scrub: 0.65,
+          },
+        }
+      );
+    });
+
+    // 6. Choreographed Element Entrances via ScrollTrigger
     document.querySelectorAll("[data-gsap-reveal]").forEach((el) => {
       gsap.fromTo(
         el,
-        { y: 34, opacity: 0 },
+        { y: 30, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.78,
+          duration: 0.72,
           ease: "power3.out",
           clearProps: "transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: "top 90%",
             once: true,
           },
         }

@@ -219,7 +219,7 @@ export function initGallery(items = []) {
   const sliding = createSlidingIndicator(filtersEl);
   let filterTimer = null;
 
-  const chipButtons = categories.map((category) => {
+  const chipButtons = categories.map((category, idx) => {
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "segmented-control__btn";
@@ -228,6 +228,8 @@ export function initGallery(items = []) {
 
     chip.addEventListener("click", () => {
       if (category === activeCategory) return;
+      const prevIdx = categories.indexOf(activeCategory);
+      const dir = idx >= prevIdx ? "next" : "prev";
       activeCategory = category;
 
       chipButtons.forEach((b) => {
@@ -243,12 +245,18 @@ export function initGallery(items = []) {
       }
 
       if (filterTimer) window.clearTimeout(filterTimer);
-      gridEl.classList.add("is-filtering");
+      gridEl.classList.remove("is-filtering-next", "is-filtering-prev", "is-entering-next", "is-entering-prev");
+      gridEl.classList.add(dir === "next" ? "is-filtering-next" : "is-filtering-prev");
       filterTimer = window.setTimeout(() => {
         filterTimer = null;
         renderCards();
-        requestAnimationFrame(() => gridEl.classList.remove("is-filtering"));
-      }, 150);
+        gridEl.classList.remove("is-filtering-next", "is-filtering-prev");
+        gridEl.classList.add(dir === "next" ? "is-entering-next" : "is-entering-prev");
+        void gridEl.offsetWidth;
+        requestAnimationFrame(() => {
+          gridEl.classList.remove("is-entering-next", "is-entering-prev");
+        });
+      }, 170);
     });
 
     filtersEl.appendChild(chip);
